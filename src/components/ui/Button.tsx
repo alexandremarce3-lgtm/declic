@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
+import { Icon, type IconName } from './Icon';
 
 type Kind = 'primary' | 'secondary' | 'danger' | 'ghost';
 
@@ -14,6 +15,7 @@ export function Button({
   disabled,
   busy,
   hint,
+  icon,
 }: {
   label: string;
   onPress: () => void;
@@ -21,6 +23,7 @@ export function Button({
   disabled?: boolean;
   busy?: boolean;
   hint?: string;
+  icon?: IconName;
 }) {
   const { colors, spacing, radius } = useTheme();
   const bg = { primary: colors.accent, secondary: 'transparent', danger: colors.danger, ghost: 'transparent' }[kind];
@@ -46,7 +49,7 @@ export function Button({
         opacity: disabled ? 0.4 : pressed ? 0.75 : 1,
       })}
     >
-      {busy && <ActivityIndicator color={fg} />}
+      {busy ? <ActivityIndicator color={fg} /> : icon ? <Icon name={icon} size={18} color={fg} strokeWidth={2} /> : null}
       <AppText variant="mono" color={fg}>
         {label}
       </AppText>
@@ -99,9 +102,11 @@ export function ChoiceCard({
           </AppText>
         ) : null}
       </View>
-      <AppText variant="heading" color={selected ? colors.accentInk : colors.border}>
-        {selected ? (role === 'checkbox' ? '☑' : '◉') : role === 'checkbox' ? '☐' : '○'}
-      </AppText>
+      <Icon
+        name={role === 'checkbox' ? (selected ? 'checkboxOn' : 'checkbox') : selected ? 'radioOn' : 'radio'}
+        size={24}
+        color={selected ? colors.accentInk : colors.textMuted}
+      />
     </Pressable>
   );
 }

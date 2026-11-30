@@ -1,11 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Animated, Easing, View } from 'react-native';
 import { useTheme } from '@/theme/useTheme';
+import { useAnimatedValue } from '@/hooks/useAnimatedValue';
 
 /** Jauge d'XP animée (0 à 1). */
 export function XpBar({ progress, height = 6, color }: { progress: number; height?: number; color?: string }) {
   const { colors } = useTheme();
-  const value = useRef(new Animated.Value(progress)).current;
+  const value = useAnimatedValue(progress);
 
   useEffect(() => {
     Animated.timing(value, {

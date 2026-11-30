@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/avatar/Avatar';
 import { RankBadge } from '@/components/rank/RankBadge';
+import { Chip } from '@/components/ui/Chip';
 import { useGameState } from '@/hooks/useGameState';
 import { useI18n } from '@/i18n';
 import type { UiStrings } from '@/i18n/fr';
@@ -12,6 +13,8 @@ import { FACE_SLOTS, OPTIONAL_SLOTS, SLOT_GROUPS, type AvatarItem, type Slot, ty
 import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { Icon } from '@/components/ui/Icon';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 type GroupId = (typeof SLOT_GROUPS)[number]['id'];
 type Item = AvatarItem & { unlocked: boolean };
@@ -74,31 +77,11 @@ export default function AvatarScreen() {
     }
   };
 
-  const Chip = ({ label, active, onPress, strong }: { label: string; active: boolean; onPress: () => void; strong?: boolean }) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="tab"
-      accessibilityState={{ selected: active }}
-      style={{
-        minHeight: HIT - 8,
-        paddingHorizontal: spacing.md,
-        borderRadius: radius.pill,
-        justifyContent: 'center',
-        backgroundColor: active ? (strong ? colors.primary : colors.text) : colors.surfaceAlt,
-      }}
-    >
-      <AppText variant="caption" color={active ? (strong ? colors.onPrimary : colors.bg) : colors.text}>
-        {label}
-      </AppText>
-    </Pressable>
-  );
 
   const lockOverlay = (item: Item) =>
     !item.unlocked && (
       <View style={{ position: 'absolute', top: spacing.xs, right: spacing.xs }}>
-        <AppText variant="caption" muted>
-          🔒
-        </AppText>
+        <Icon name="lock" size={14} color={colors.textMuted} />
       </View>
     );
 
@@ -117,9 +100,9 @@ export default function AvatarScreen() {
           hitSlop={8}
           style={{ position: 'absolute', top: spacing.md, left: spacing.md, minHeight: HIT - 8, justifyContent: 'center' }}
         >
-          <AppText variant="caption" color={colors.accentInk}>
-            ⚄ {t.avatar.shuffle}
-          </AppText>
+          <IconLabel icon="dice" iconSize={16} color={colors.accentInk}>
+            {t.avatar.shuffle}
+          </IconLabel>
         </Pressable>
         <AppText variant="caption" muted style={{ marginTop: spacing.sm }}>
           {t.avatar.unlockedCount(unlockedCount, items.length)}
@@ -131,9 +114,9 @@ export default function AvatarScreen() {
         {SLOT_GROUPS.map((g) => (
           <View key={g.id} style={{ flex: 1 }}>
             <Chip
+              role="tab"
               label={t.avatar.groups[g.id]}
-              active={g.id === group}
-              strong
+              on={g.id === group}
               onPress={() => {
                 setGroup(g.id);
                 setSlot(g.slots[0]);
@@ -146,7 +129,7 @@ export default function AvatarScreen() {
       {/* Emplacements de la famille */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }} accessibilityRole="tablist">
         {slots.map((s) => (
-          <Chip key={s} label={t.avatar.slots[s]} active={s === slot} onPress={() => setSlot(s)} />
+          <Chip key={s} role="tab" tone="ink" label={t.avatar.slots[s]} on={s === slot} onPress={() => setSlot(s)} />
         ))}
       </ScrollView>
 
@@ -201,9 +184,7 @@ export default function AvatarScreen() {
                 justifyContent: 'center',
               }}
             >
-              <AppText variant="title" muted>
-                ∅
-              </AppText>
+              <Icon name="close" size={22} color={colors.textMuted} />
               <AppText variant="caption" muted>
                 {t.avatar.none}
               </AppText>

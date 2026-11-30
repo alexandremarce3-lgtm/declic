@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { Animated, Easing } from 'react-native';
 import { AppText } from '../AppText';
+import { useAnimatedValue } from '@/hooks/useAnimatedValue';
 
 /** Compteur qui défile jusqu'à sa nouvelle valeur (XP). */
 export function AnimatedNumber({
@@ -8,7 +9,7 @@ export function AnimatedNumber({
   format = String,
   ...text
 }: { value: number; format?: (n: number) => string } & Omit<ComponentProps<typeof AppText>, 'children'>) {
-  const anim = useRef(new Animated.Value(value)).current;
+  const anim = useAnimatedValue(value);
   const [shown, setShown] = useState(value);
 
   useEffect(() => {

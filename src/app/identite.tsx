@@ -1,13 +1,16 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/avatar/Avatar';
+import { TextField } from '@/components/ui/TextField';
 import { useI18n } from '@/i18n';
 import { displayName, useProgress, type Identity } from '@/storage/progress';
-import { HIT, type } from '@/theme/tokens';
+import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { PrivacyNote } from '@/components/ui/PrivacyNote';
+import { Button } from '@/components/ui/Button';
 
 const MAX = 30;
 
@@ -25,7 +28,7 @@ export default function IdentityScreen() {
       <AppText variant="overline" muted nativeID={`label-${k}`}>
         {t.identity.fields[k]}
       </AppText>
-      <TextInput
+      <TextField
         value={draft[k]}
         onChangeText={set(k)}
         maxLength={MAX}
@@ -34,20 +37,7 @@ export default function IdentityScreen() {
         autoCorrect={false}
         returnKeyType="done"
         placeholder={t.identity.placeholders[k]}
-        placeholderTextColor={colors.textMuted}
         accessibilityLabelledBy={`label-${k}`}
-        style={[
-          type.body,
-          {
-            minHeight: HIT,
-            paddingHorizontal: spacing.md,
-            borderRadius: radius.md,
-            borderWidth: 1,
-            borderColor: colors.border,
-            backgroundColor: colors.surface,
-            color: colors.text,
-          },
-        ]}
       />
     </View>
   );
@@ -100,29 +90,15 @@ export default function IdentityScreen() {
           </View>
         </View>
 
-        <AppText variant="caption" muted>
-          🔒 {t.identity.privacy}
-        </AppText>
+        <PrivacyNote>{t.identity.privacy}</PrivacyNote>
 
-        <Pressable
+        <Button
+          label={t.identity.save}
           onPress={() => {
             setIdentity(draft);
             router.back();
           }}
-          accessibilityRole="button"
-          style={({ pressed }) => ({
-            minHeight: HIT,
-            borderRadius: radius.pill,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: colors.accent,
-            opacity: pressed ? 0.8 : 1,
-          })}
-        >
-          <AppText variant="mono" color={colors.onAccent}>
-            {t.identity.save}
-          </AppText>
-        </Pressable>
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );

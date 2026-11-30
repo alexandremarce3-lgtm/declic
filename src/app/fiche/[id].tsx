@@ -7,11 +7,12 @@ import { SheetBlock } from '@/components/sheet/SheetBlock';
 import { useI18n } from '@/i18n';
 import { useTiers } from '@/hooks/useTiers';
 import { useProgress } from '@/storage/progress';
+import { HIT } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
+import { Icon } from '@/components/ui/Icon';
 
 /** Distance au bas de la fiche (px) à partir de laquelle elle compte comme lue */
 const END_MARGIN = 120;
-import { HIT } from '@/theme/tokens';
-import { useTheme } from '@/theme/useTheme';
 
 /** Fiche générique : fondamentaux, composition et situations partagent ce même écran. */
 export default function SheetScreen() {
@@ -46,7 +47,7 @@ export default function SheetScreen() {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.md }}>
         <Stack.Screen options={{ title: '' }} />
-        <AppText variant="display">🔒</AppText>
+        <Icon name="lock" size={48} color={colors.textMuted} strokeWidth={1.5} />
         <AppText variant="overline" color={colors.dangerInk}>
           {t.tiers.names[sheet.tier].toUpperCase()}
         </AppText>
@@ -149,9 +150,7 @@ export default function SheetScreen() {
               opacity: pressed ? 0.6 : 1,
             })}
           >
-            <AppText variant="title" color={colors.primaryInk}>
-              ⊕
-            </AppText>
+            <Icon name="plus" size={24} color={colors.primaryInk} />
             <View style={{ flex: 1 }}>
               <AppText variant="heading">{t.simple.goFurther}</AppText>
               <AppText variant="caption" muted>
@@ -182,9 +181,7 @@ export default function SheetScreen() {
               </AppText>
               <AppText variant="heading">{next.title}</AppText>
             </View>
-            <AppText variant="heading" muted>
-              ›
-            </AppText>
+            <Icon name="chevronRight" size={18} color={colors.textMuted} />
           </Pressable>
         )}
       </ScrollView>

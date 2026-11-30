@@ -14,6 +14,8 @@ import { useTiers } from '@/hooks/useTiers';
 import { displayName, useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { Icon } from '@/components/ui/Icon';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 function Stat({ label, value, total, tab }: { label: string; value: number; total: number; tab: 'sheets' | 'challenges' | 'sos' }) {
   const { colors, spacing, radius } = useTheme();
@@ -23,19 +25,19 @@ function Stat({ label, value, total, tab }: { label: string; value: number; tota
       onPress={() => router.push({ pathname: '/parcours', params: { tab } })}
       accessibilityRole="button"
       accessibilityLabel={`${label} : ${value} / ${total}. ${t.journey.seeAll}`}
-      style={({ pressed }) => ({ flex: 1, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, gap: 2, opacity: pressed ? 0.7 : 1 })}
+      style={({ pressed }) => ({ flex: 1, padding: spacing.sm + 4, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, gap: 2, opacity: pressed ? 0.7 : 1 })}
     >
-      <AppText variant="title">
-        {value}
-        <AppText variant="caption" muted>
-          {' '}/ {total}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <AppText variant="title">
+          {value}
+          <AppText variant="caption" muted>
+            {' '}/ {total}
+          </AppText>
         </AppText>
-      </AppText>
+        <Icon name="chevronRight" size={16} color={colors.accentInk} />
+      </View>
       <AppText variant="caption" muted>
         {label}
-      </AppText>
-      <AppText variant="overline" color={colors.accentInk} style={{ marginTop: 4 }}>
-        {t.journey.seeAll}
       </AppText>
     </Pressable>
   );
@@ -76,9 +78,9 @@ export default function Profile() {
           <AppText variant="heading" numberOfLines={1} style={{ flex: 1 }} color={hasName ? colors.text : colors.textMuted}>
             {name}
           </AppText>
-          <AppText variant="caption" color={colors.accentInk}>
-            ✎ {t.identity.edit}
-          </AppText>
+          <IconLabel icon="edit" color={colors.accentInk}>
+            {t.identity.edit}
+          </IconLabel>
         </Pressable>
         <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={t.nav.avatar}>
           <Avatar look={stored.look} size={150} />
@@ -151,9 +153,7 @@ export default function Profile() {
                 </AppText>
               </View>
               {reached && (
-                <AppText variant="heading" color={current ? colors.accentInk : colors.success}>
-                  {current ? '◆' : '✓'}
-                </AppText>
+                <Icon name={current ? 'diamond' : 'check'} size={18} color={current ? colors.accentInk : colors.success} strokeWidth={2.25} />
               )}
             </View>
           );
@@ -199,18 +199,14 @@ export default function Profile() {
           opacity: pressed ? 0.7 : 1,
         })}
       >
-        <AppText variant="title" color={colors.primaryInk}>
-          ⇩
-        </AppText>
+        <Icon name="download" size={26} color={colors.primaryInk} />
         <View style={{ flex: 1 }}>
           <AppText variant="heading">{t.backup.link}</AppText>
           <AppText variant="caption" muted>
             {t.backup.linkLead}
           </AppText>
         </View>
-        <AppText variant="heading" muted>
-          ›
-        </AppText>
+        <Icon name="chevronRight" size={18} color={colors.textMuted} />
       </Pressable>
 
       <DataSection />

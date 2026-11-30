@@ -5,6 +5,7 @@ import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
+import { Icon, type IconName } from '../ui/Icon';
 
 /**
  * Accès de l'accueil à l'espace collaborations (masqué pour une personne déclarée mineure)
@@ -16,9 +17,9 @@ export function CollabShortcuts() {
   const { stored } = useProgress();
   const { role, adult } = stored.profile;
 
-  const cards: { key: string; href: Href; title: string; lead: string; icon: string }[] = [];
-  if (role === 'modele' || role === 'both') cards.push({ key: 'model', href: '/modele', title: t.model.homeTitle, lead: t.model.homeLead, icon: '✨' });
-  if (adult !== false) cards.push({ key: 'collab', href: '/collab', title: t.collab.homeTitle, lead: t.collab.homeLead, icon: '🤝' });
+  const cards: { key: string; href: Href; title: string; lead: string; icon: IconName }[] = [];
+  if (role === 'modele' || role === 'both') cards.push({ key: 'model', href: '/modele', title: t.model.homeTitle, lead: t.model.homeLead, icon: 'sparkle' });
+  if (adult !== false) cards.push({ key: 'collab', href: '/collab', title: t.collab.homeTitle, lead: t.collab.homeLead, icon: 'users' });
   if (!cards.length) return null;
 
   return (
@@ -42,16 +43,16 @@ export function CollabShortcuts() {
             opacity: pressed ? 0.7 : 1,
           })}
         >
-          <AppText variant="title">{c.icon}</AppText>
+          <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt }}>
+            <Icon name={c.icon} size={22} color={colors.primaryInk} />
+          </View>
           <View style={{ flex: 1 }}>
             <AppText variant="heading">{c.title}</AppText>
             <AppText variant="caption" muted>
               {c.lead}
             </AppText>
           </View>
-          <AppText variant="heading" muted>
-            ›
-          </AppText>
+          <Icon name="chevronRight" size={18} color={colors.textMuted} />
         </Pressable>
       ))}
     </View>

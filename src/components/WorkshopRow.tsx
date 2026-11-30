@@ -9,6 +9,7 @@ import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from './AppText';
 import { Avatar } from './avatar/Avatar';
+import { Icon } from './ui/Icon';
 
 /** « L'atelier » : accès rapide au carnet, à l'avatar et aux succès. */
 export function WorkshopRow() {
@@ -23,14 +24,14 @@ export function WorkshopRow() {
       href: '/carnet',
       label: t.workshop.journal,
       sub: t.workshop.journalCount(entries.length),
-      icon: <AppText variant="title" color={colors.primaryInk}>▦</AppText>,
+      icon: <Icon name="image" size={28} color={colors.primaryInk} />,
     },
-    { href: '/avatar', label: t.workshop.avatar, sub: ' ', icon: <Avatar look={stored.look} size={34} /> },
+    { href: '/avatar', label: t.workshop.avatar, sub: t.workshop.avatarSub, icon: <Avatar look={stored.look} size={34} /> },
     {
       href: '/succes',
       label: t.workshop.achievements,
       sub: t.workshop.achievementsCount(achievements.filter((a) => a.unlocked).length, achievements.length),
-      icon: <AppText variant="title" color={colors.accentInk}>✶</AppText>,
+      icon: <Icon name="trophy" size={28} color={colors.accentInk} />,
     },
   ];
 
@@ -60,7 +61,7 @@ export function WorkshopRow() {
           >
             <View style={{ height: 38, justifyContent: 'center' }}>{tile.icon}</View>
             <View>
-              <AppText variant="heading" style={{ fontSize: 15, lineHeight: 20 }}>
+              <AppText variant="heading" style={{ fontSize: 15, lineHeight: 20 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
                 {tile.label}
               </AppText>
               <AppText variant="caption" muted numberOfLines={1}>

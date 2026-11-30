@@ -6,6 +6,7 @@ import { useProgress } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { Button, ChoiceCard } from '../ui/Button';
+import { Icon } from '../ui/Icon';
 
 /**
  * Réserve un écran aux personnes ayant déclaré sur l'honneur être majeures.
@@ -22,7 +23,7 @@ export function AdultGate({ children }: { children: ReactNode }) {
 
   return (
     <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.md }}>
-      <AppText variant="display">🔞</AppText>
+      <Icon name="shield" size={44} color={colors.primaryInk} strokeWidth={1.5} />
       <AppText variant="title">{t.collab.gateTitle}</AppText>
       {stored.profile.adult === false ? (
         <AppText muted>{t.collab.gateMinor}</AppText>
