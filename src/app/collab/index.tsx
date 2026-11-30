@@ -31,8 +31,8 @@ export default function CollabHub() {
         <AppText variant="overline" muted accessibilityRole="header">
           {c.rulesTitle}
         </AppText>
-        <QuestRow n={1} title={c.faqTitle} lead={c.faqLead} href="/collab/faq" done={isQuestDone('faq-tfp')} xp={QUEST_XP['faq-tfp']} doneLabel={c.done} />
-        <QuestRow n={2} title={c.charterTitle} lead={c.charterLead} href="/collab/charte" done={isQuestDone('charte-tfp')} xp={QUEST_XP['charte-tfp']} doneLabel={c.done} />
+        <QuestRow n={1} title={c.faqTitle} lead={c.faqLead} href="/collab/faq" done={isQuestDone('faq-tfp')} xp={QUEST_XP['faq-tfp']} />
+        <QuestRow n={2} title={c.charterTitle} lead={c.charterLead} href="/collab/charte" done={isQuestDone('charte-tfp')} xp={QUEST_XP['charte-tfp']} />
 
         <AppText variant="overline" muted accessibilityRole="header" style={{ marginTop: spacing.md }}>
           {c.agreementsTitle}

@@ -41,7 +41,7 @@ export function Stepper({
           opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
         })}
       >
-        <Icon name={d > 0 ? 'plus' : 'minus'} size={20} />
+        <Icon name={d > 0 ? 'plus' : 'minus'} size={20} color={colors.text} />
       </Pressable>
     );
   };

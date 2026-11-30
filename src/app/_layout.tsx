@@ -73,9 +73,14 @@ function AppStack() {
         <Stack.Screen name="modele/quiz" options={{ title: t.nav.lightQuiz }} />
         <Stack.Screen name="a-propos" options={{ title: t.nav.about }} />
       </Stack>
-      <XpToast />
-      <AchievementWatcher />
-      <RankUpOverlay />
+      {/* Gains, succès et promotions n'apparaissent qu'après l'écran de bienvenue */}
+      {onboarded && (
+        <>
+          <XpToast />
+          <AchievementWatcher />
+          <RankUpOverlay />
+        </>
+      )}
     </View>
   );
 }

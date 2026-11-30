@@ -6,7 +6,6 @@ import { AppText } from '@/components/AppText';
 import { AdultGate } from '@/components/collab/AdultGate';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
-import { Icon } from '@/components/ui/Icon';
 import { Stepper } from '@/components/ui/Stepper';
 import { FieldLabel, TextField } from '@/components/ui/TextField';
 import {
@@ -25,6 +24,7 @@ import { useI18n } from '@/i18n';
 import { useAgreements } from '@/storage/agreements';
 import { displayName, useProgress } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
@@ -124,12 +124,9 @@ export default function AgreementForm() {
           <Chip label={c.credit} on={a.credit} onPress={() => set('credit', !a.credit)} />
         </View>
         <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceAlt, gap: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-            <Icon name="lock" size={14} color={colors.dangerInk} />
-            <AppText variant="overline" color={colors.dangerInk}>
-              {c.alwaysForbidden}
-            </AppText>
-          </View>
+          <IconLabel icon="lock" variant="overline" color={colors.dangerInk}>
+            {c.alwaysForbidden}
+          </IconLabel>
           {c.alwaysForbiddenItems.map((x) => (
             <AppText key={x} variant="caption">
               • {x}

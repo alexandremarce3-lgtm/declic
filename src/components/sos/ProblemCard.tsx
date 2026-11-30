@@ -10,6 +10,7 @@ import { AppText } from '../AppText';
 import { StepsList } from '../sheet/StepsList';
 import { Icon } from '../ui/Icon';
 import { ProblemGlyph } from './ProblemGlyph';
+import { IconLabel } from '../ui/IconLabel';
 
 function CauseDetail({ cause }: { cause: Cause }) {
   const { colors, spacing, radius } = useTheme();
@@ -33,12 +34,9 @@ function CauseDetail({ cause }: { cause: Cause }) {
         accessible
         accessibilityLabel={t.sos.quickA11y(cause.quick)}
       >
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-          <Icon name="flash" size={14} color={colors.onDanger} />
-          <AppText variant="caption" color={colors.onDanger} style={{ flexShrink: 1 }}>
-            {cause.quick}
-          </AppText>
-        </View>
+        <IconLabel icon="flash" color={colors.onDanger}>
+          {cause.quick}
+        </IconLabel>
       </View>
 
       <StepsList title={t.sos.solutions} items={cause.fixes} ordered />
@@ -116,7 +114,7 @@ export function ProblemCard({ problem, initiallyOpen }: { problem: Problem; init
             justifyContent: 'center',
           }}
         >
-          <ProblemGlyph id={problem.id} glyph={problem.glyph} size={24} color={colors.dangerInk} />
+          <ProblemGlyph id={problem.id} size={24} color={colors.dangerInk} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="heading">{problem.title}</AppText>

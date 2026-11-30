@@ -39,6 +39,10 @@ export function ThirdsViewfinder() {
   const current = useRef(pos);
   const last = useRef<boolean>(false);
   const size = useRef(1);
+  const move = (p: { x: number; y: number }) => {
+    current.current = p;
+    setPos(p);
+  };
 
   const { t } = useI18n();
   const v = t.thirds;
@@ -61,8 +65,7 @@ export function ThirdsViewfinder() {
           const good = judge(x, y) === 'strong';
           if (good && !last.current) Haptics.selectionAsync().catch(() => {});
           last.current = good;
-          current.current = { x, y };
-          setPos(current.current);
+          move({ x, y });
         },
       }),
   );
@@ -147,10 +150,7 @@ export function ThirdsViewfinder() {
       </View>
 
       <Pressable
-        onPress={() => {
-          current.current = { x: 0.5, y: 0.5 };
-          setPos(current.current);
-        }}
+        onPress={() => move({ x: 0.5, y: 0.5 })}
         accessibilityRole="button"
         style={({ pressed }) => ({ minHeight: HIT, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
       >

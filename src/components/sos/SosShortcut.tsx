@@ -62,7 +62,7 @@ export function SosShortcut() {
               opacity: pressed ? 0.6 : 1,
             })}
           >
-            <ProblemGlyph id={p.id} glyph={p.glyph} size={14} color={colors.dangerInk} />
+            <ProblemGlyph id={p.id} size={14} color={colors.dangerInk} />
             <AppText variant="caption">{p.short}</AppText>
           </Pressable>
         ))}

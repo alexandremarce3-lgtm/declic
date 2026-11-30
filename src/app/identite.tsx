@@ -10,6 +10,7 @@ import { displayName, useProgress, type Identity } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { PrivacyNote } from '@/components/ui/PrivacyNote';
+import { Button } from '@/components/ui/Button';
 
 const MAX = 30;
 
@@ -91,25 +92,13 @@ export default function IdentityScreen() {
 
         <PrivacyNote>{t.identity.privacy}</PrivacyNote>
 
-        <Pressable
+        <Button
+          label={t.identity.save}
           onPress={() => {
             setIdentity(draft);
             router.back();
           }}
-          accessibilityRole="button"
-          style={({ pressed }) => ({
-            minHeight: HIT,
-            borderRadius: radius.pill,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: colors.accent,
-            opacity: pressed ? 0.8 : 1,
-          })}
-        >
-          <AppText variant="mono" color={colors.onAccent}>
-            {t.identity.save}
-          </AppText>
-        </Pressable>
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );

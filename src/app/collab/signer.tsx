@@ -10,6 +10,7 @@ import { AdultGate } from '@/components/collab/AdultGate';
 import { SignaturePad } from '@/components/collab/SignaturePad';
 import { Button, ChoiceCard } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/TextField';
+import { Card } from '@/components/ui/Card';
 import { isSensitive, type Signature } from '@/content/collabModel';
 import { useCollab } from '@/hooks/useCollab';
 import { useI18n } from '@/i18n';
@@ -17,6 +18,7 @@ import { agreementHtml } from '@/lib/agreementPdf';
 import { isSigned, useAgreements } from '@/storage/agreements';
 import { useProgress } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 type Party = 'photographer' | 'model';
 
@@ -26,7 +28,7 @@ type Party = 'photographer' | 'model';
  */
 export default function SignScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { colors, spacing, radius } = useTheme();
+  const { colors, spacing } = useTheme();
   const { t } = useI18n();
   const c = t.collab;
   const { get, save, remove } = useAgreements();
@@ -83,13 +85,19 @@ export default function SignScreen() {
   return (
     <AdultGate>
       <ScrollView scrollEnabled={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + spacing.xl, gap: spacing.md }}>
-        <AppText variant="overline" color={signed ? colors.success : colors.accentInk}>
-          {signed ? `✓ ${c.signed}` : c.reviewKicker}
-        </AppText>
+        {signed ? (
+          <IconLabel icon="check" variant="overline" color={colors.success}>
+            {c.signed}
+          </IconLabel>
+        ) : (
+          <AppText variant="overline" color={colors.accentInk}>
+            {c.reviewKicker}
+          </AppText>
+        )}
         <AppText variant="title">{c.agreementTitle}</AppText>
         {!signed && <AppText muted>{c.reviewLead}</AppText>}
 
-        <View style={{ padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, gap: spacing.md }}>
+        <Card>
           {L.agreementSections(agreement).map((s) => (
             <View key={s.title} style={{ gap: 2 }}>
               <AppText variant="overline" color={colors.primaryInk}>
@@ -98,7 +106,7 @@ export default function SignScreen() {
               <AppText>{s.body}</AppText>
             </View>
           ))}
-        </View>
+        </Card>
 
         {!signed && (
           <Button kind="ghost" label={c.edit} onPress={() => router.replace({ pathname: '/collab/accord', params: { id: agreement.id } })} />
@@ -150,7 +158,7 @@ function SignatureSlot({
   onDrawing: (drawing: boolean) => void;
   onSign: (s: Signature) => void;
 }) {
-  const { colors, spacing, radius } = useTheme();
+  const { colors, spacing } = useTheme();
   const { t } = useI18n();
   const c = t.collab;
   const [name, setName] = useState(defaultName);
@@ -160,22 +168,22 @@ function SignatureSlot({
 
   if (existing) {
     return (
-      <View style={{ padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.success, gap: 4 }}>
-        <AppText variant="overline" color={colors.success}>
-          ✓ {title}
-        </AppText>
+      <Card style={{ borderColor: colors.success, gap: 4 }}>
+        <IconLabel icon="check" variant="overline" color={colors.success}>
+          {title}
+        </IconLabel>
         <AppText variant="heading">{existing.name}</AppText>
         <AppText variant="caption" muted>
           {c.signedOn(t.journal.date(existing.at))}
         </AppText>
-      </View>
+      </Card>
     );
   }
 
   const canSign = name.trim() && adult && read && paths.length > 0;
 
   return (
-    <View style={{ padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, gap: spacing.sm }}>
+    <Card style={{ gap: spacing.sm }}>
       <AppText variant="overline" color={colors.accentInk}>
         {title}
       </AppText>
@@ -188,6 +196,6 @@ function SignatureSlot({
         disabled={!canSign}
         onPress={() => onSign({ name: name.trim(), paths, at: new Date().toISOString(), adultDeclared: true })}
       />
-    </View>
+    </Card>
   );
 }

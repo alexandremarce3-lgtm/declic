@@ -1,5 +1,5 @@
+import { memo } from 'react';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import { useTheme } from '@/theme/useTheme';
 
 /**
  * Jeu d'icônes de l'interface : trait de 1,75 sur une grille de 24, bouts arrondis.
@@ -12,7 +12,6 @@ const SHAPES = {
   close: <Path d="M6 6l12 12M18 6L6 18" />,
   plus: <Path d="M12 5v14M5 12h14" />,
   minus: <Path d="M5 12h14" />,
-  arrowRight: <Path d="M4 12h15M13 6l6 6-6 6" />,
   external: <Path d="M8 16L17 7M9 7h8v8" />,
   lock: (
     <>
@@ -40,12 +39,6 @@ const SHAPES = {
       <Path d="M12 3.5l3.2 8.2M20.2 9.6l-8.6 1.4M17.6 18.4l-5.4-6.8M8 19.6l3.4-8M3.8 10.6L12 12.4" />
     </>
   ),
-  user: (
-    <>
-      <Circle cx={12} cy={8.5} r={3.5} />
-      <Path d="M5 20a7 7 0 0114 0" />
-    </>
-  ),
   users: (
     <>
       <Circle cx={9} cy={9} r={3} />
@@ -56,7 +49,6 @@ const SHAPES = {
   sparkle: <Path d="M12 3.5l1.9 5.1a2 2 0 001.2 1.2l5.1 1.9-5.1 1.9a2 2 0 00-1.2 1.2L12 20l-1.9-5.2a2 2 0 00-1.2-1.2L3.8 11.7l5.1-1.9a2 2 0 001.2-1.2z" />,
   star: <Path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" />,
   trophy: <Path d="M8 4.5h8v5a4 4 0 01-8 0zM8 6.5H5a3 3 0 003 4M16 6.5h3a3 3 0 01-3 4M12 13.5v3.5M8.5 20h7M10 17h4v3h-4z" />,
-  book: <Path d="M12 6.5C10 5 7 4.5 4.5 5v13c2.5-.5 5.5 0 7.5 1.5 2-1.5 5-2 7.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" />,
   image: (
     <>
       <Rect x={4} y={5} width={16} height={14} rx={2} />
@@ -121,17 +113,16 @@ const SHAPES = {
 
 export type IconName = keyof typeof SHAPES;
 
-export function Icon({ name, size = 22, color, strokeWidth = 1.75 }: { name: IconName; size?: number; color?: string; strokeWidth?: number }) {
-  const { colors } = useTheme();
-  const c = color ?? colors.text;
+/** Couleur obligatoire (jeton du thème) : l'icône ne s'abonne pas elle-même au thème. Mémoïsée : props primitives. */
+export const Icon = memo(function Icon({ name, size = 22, color, strokeWidth = 1.75 }: { name: IconName; size?: number; color: string; strokeWidth?: number }) {
   return (
     <Svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={c}
-      color={c}
+      stroke={color}
+      color={color}
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -141,4 +132,4 @@ export function Icon({ name, size = 22, color, strokeWidth = 1.75 }: { name: Ico
       {SHAPES[name]}
     </Svg>
   );
-}
+});

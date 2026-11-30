@@ -1,15 +1,8 @@
-import { AppText } from '../AppText';
 import { Icon, type IconName } from '../ui/Icon';
 
-/** Icône dessinée par symptôme ; un symptôme ajouté sans icône garde le glyphe de son contenu. */
+/** Icône dessinée de chaque symptôme SOS (clé : `id` du contenu, identique dans toutes les langues). */
 const ICONS: Record<string, IconName> = { floue: 'blur', sombre: 'dark', claire: 'bright', bruitee: 'grain' };
 
-export function ProblemGlyph({ id, glyph, size, color }: { id: string; glyph: string; size: number; color: string }) {
-  const icon = ICONS[id];
-  if (icon) return <Icon name={icon} size={size} color={color} />;
-  return (
-    <AppText variant={size > 18 ? 'title' : 'caption'} color={color}>
-      {glyph}
-    </AppText>
-  );
+export function ProblemGlyph({ id, size, color }: { id: string; size: number; color: string }) {
+  return <Icon name={ICONS[id] ?? 'alert'} size={size} color={color} />;
 }

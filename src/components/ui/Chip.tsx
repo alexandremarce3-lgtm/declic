@@ -26,8 +26,7 @@ export function Chip({
   role?: 'checkbox' | 'tab';
 }) {
   const { colors, spacing, radius } = useTheme();
-  const fill = { primary: colors.primary, danger: colors.danger, ink: colors.text }[tone];
-  const ink = { primary: colors.onPrimary, danger: colors.onDanger, ink: colors.bg }[tone];
+  const [fill, ink] = { primary: [colors.primary, colors.onPrimary], danger: [colors.danger, colors.onDanger], ink: [colors.text, colors.bg] }[tone];
   const fg = on ? ink : colors.text;
   return (
     <Pressable

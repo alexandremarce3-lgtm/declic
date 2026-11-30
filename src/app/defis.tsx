@@ -14,6 +14,7 @@ import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Icon } from '@/components/ui/Icon';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 function ChallengeCard({ item, expanded, onToggleExpand }: { item: Challenge; expanded: boolean; onToggleExpand: () => void }) {
   const { colors, spacing, radius } = useTheme();
@@ -127,12 +128,15 @@ function TierHeader({ tier, locked }: { tier: TierId; locked: boolean }) {
   const { t } = useI18n();
   return (
     <View style={{ marginTop: spacing.md, gap: 2 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-        {locked && <Icon name="lock" size={13} color={colors.dangerInk} />}
-        <AppText variant="overline" color={locked ? colors.dangerInk : colors.primaryInk}>
+      {locked ? (
+        <IconLabel icon="lock" iconSize={13} variant="overline" color={colors.dangerInk}>
+          {t.tiers.levels[tier]}
+        </IconLabel>
+      ) : (
+        <AppText variant="overline" color={colors.primaryInk}>
           {t.tiers.levels[tier]}
         </AppText>
-      </View>
+      )}
       <AppText variant="title" accessibilityRole="header" color={locked ? colors.textMuted : colors.text}>
         {t.tiers.names[tier]}
       </AppText>

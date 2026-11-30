@@ -25,9 +25,7 @@ export function AchievementWatcher() {
   const { colors, spacing, radius } = useTheme();
   const { t, catalog } = useI18n();
   const insets = useSafeAreaInsets();
-  const { ready, stored, unlockAchievements, bump } = useProgress();
-  // Rien n'est annoncé pendant l'accueil : le premier succès attend la fin de « Bienvenue »
-  const onboarded = Boolean(stored.profile.onboardedAt);
+  const { ready, unlockAchievements, bump } = useProgress();
   const journal = useJournal();
   const { achievements } = useGameState();
 
@@ -49,7 +47,7 @@ export function AchievementWatcher() {
 
   // Déblocage
   useEffect(() => {
-    if (!ready || !journal.ready || !onboarded) return;
+    if (!ready || !journal.ready) return;
     const candidates = achievements.filter((a) => a.earned && !a.unlocked).map((a) => a.id);
     if (!candidates.length) return;
     const fresh = unlockAchievements(candidates);
@@ -59,7 +57,7 @@ export function AchievementWatcher() {
     // Rattrapage (mise à jour de l'app) : un seul toast résumé au lieu d'une avalanche
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setQueue((q) => (found.length > 3 ? [...q, { achievement: found[0], extra: found.length - 1 }] : [...q, ...found.map((a) => ({ achievement: a, extra: 0 }))]));
-  }, [achievements, ready, journal.ready, onboarded, unlockAchievements]);
+  }, [achievements, ready, journal.ready, unlockAchievements]);
 
   // Affichage séquentiel
   const current = queue[0];

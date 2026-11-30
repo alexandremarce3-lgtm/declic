@@ -14,6 +14,7 @@ import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Icon } from '@/components/ui/Icon';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 type GroupId = (typeof SLOT_GROUPS)[number]['id'];
 type Item = AvatarItem & { unlocked: boolean };
@@ -99,12 +100,9 @@ export default function AvatarScreen() {
           hitSlop={8}
           style={{ position: 'absolute', top: spacing.md, left: spacing.md, minHeight: HIT - 8, justifyContent: 'center' }}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-            <Icon name="dice" size={16} color={colors.accentInk} />
-            <AppText variant="caption" color={colors.accentInk}>
-              {t.avatar.shuffle}
-            </AppText>
-          </View>
+          <IconLabel icon="dice" iconSize={16} color={colors.accentInk}>
+            {t.avatar.shuffle}
+          </IconLabel>
         </Pressable>
         <AppText variant="caption" muted style={{ marginTop: spacing.sm }}>
           {t.avatar.unlockedCount(unlockedCount, items.length)}

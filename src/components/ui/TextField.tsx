@@ -32,10 +32,10 @@ export function TextField({ multiline, style, ...rest }: TextInputProps) {
 }
 
 /** Intitulé de rubrique d'un formulaire (petites capitales). */
-export function FieldLabel({ children, nativeID }: { children: string; nativeID?: string }) {
+export function FieldLabel({ children }: { children: string }) {
   const { spacing } = useTheme();
   return (
-    <AppText variant="overline" muted nativeID={nativeID} style={{ marginTop: spacing.md }}>
+    <AppText variant="overline" muted style={{ marginTop: spacing.md }}>
       {children}
     </AppText>
   );

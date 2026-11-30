@@ -11,6 +11,7 @@ import { XpBar } from '../rank/XpBar';
 import { SheetCard } from '../SheetCard';
 import { SituationCard } from '../SituationCard';
 import { Icon } from '../ui/Icon';
+import { IconLabel } from '../ui/IconLabel';
 
 const openSheet = (id: string) => router.push({ pathname: '/fiche/[id]', params: { id } });
 
@@ -64,12 +65,15 @@ export function TierBlock({ status }: { status: TierStatus }) {
           <AppText variant="overline" color={locked ? colors.textMuted : colors.primaryInk}>
             {t.tiers.levels[status.id]}
           </AppText>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-            {locked && <Icon name="lock" size={13} color={colors.dangerInk} />}
-            <AppText variant="overline" color={locked ? colors.dangerInk : colors.textMuted}>
-              {locked ? t.tiers.locked : status.reason ? t.tiers.unlockedBy[status.reason].toUpperCase() : ''}
+          {locked ? (
+            <IconLabel icon="lock" iconSize={13} variant="overline" color={colors.dangerInk}>
+              {t.tiers.locked}
+            </IconLabel>
+          ) : (
+            <AppText variant="overline" color={colors.textMuted}>
+              {status.reason ? t.tiers.unlockedBy[status.reason].toUpperCase() : ''}
             </AppText>
-          </View>
+          )}
         </View>
         <AppText variant="title" accessibilityRole="header" color={locked ? colors.textMuted : colors.text}>
           {name}

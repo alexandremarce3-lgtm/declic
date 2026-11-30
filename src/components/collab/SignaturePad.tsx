@@ -28,7 +28,7 @@ export function SignaturePad({
   const [paths, setPaths] = useState<string[]>([]);
   const [live, setLive] = useState('');
   // État lu par le geste, hors rendu
-  const g = useRef({ current: '', width: W, paths: [] as string[], onChange, onDrawing });
+  const g = useRef({ stroke: '', width: W, paths: [] as string[], onChange, onDrawing });
   useEffect(() => {
     g.current.onChange = onChange;
     g.current.onDrawing = onDrawing;
@@ -51,23 +51,20 @@ export function SignaturePad({
         onPanResponderGrant: (e) => {
           g.current.onDrawing?.(true);
           const { locationX: x, locationY: y } = e.nativeEvent;
-          g.current.current = `M${pt(x, y)}`;
-          setLive(g.current.current);
+          g.current.stroke = `M${pt(x, y)}`;
+          setLive(g.current.stroke);
         },
         onPanResponderMove: (e) => {
           const { locationX: x, locationY: y } = e.nativeEvent;
-          g.current.current += ` L${pt(x, y)}`;
-          setLive(g.current.current);
+          g.current.stroke += ` L${pt(x, y)}`;
+          setLive(g.current.stroke);
         },
         onPanResponderRelease: () => {
           g.current.onDrawing?.(false);
-          const stroke = g.current.current;
-          g.current.current = '';
+          const stroke = g.current.stroke;
+          g.current.stroke = '';
           setLive('');
-          const next = [...g.current.paths, stroke];
-          g.current.paths = next;
-          setPaths(next);
-          g.current.onChange(next);
+          commit([...g.current.paths, stroke]);
         },
       });
   });

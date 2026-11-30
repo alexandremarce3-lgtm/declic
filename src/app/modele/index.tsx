@@ -31,6 +31,7 @@ export default function ModelPath() {
   ];
   const all = [...onboarding, ...skills];
   const done = all.filter((q) => q.done).length;
+  const row = (q: Quest) => <QuestRow key={q.key} title={q.title} lead={q.lead} href={q.href} done={q.done} xp={q.xp} locked={q.adultOnly && !adult} />;
 
   return (
     <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + spacing.xl, gap: spacing.md }}>
@@ -45,16 +46,12 @@ export default function ModelPath() {
       <AppText variant="overline" muted accessibilityRole="header">
         {m.onboardingTitle}
       </AppText>
-      {onboarding.map((q) => (
-        <QuestRow key={q.key} title={q.title} lead={q.lead} href={q.href} done={q.done} xp={q.xp} locked={q.adultOnly && !adult} doneLabel={m.done} />
-      ))}
+      {onboarding.map(row)}
 
       <AppText variant="overline" muted accessibilityRole="header" style={{ marginTop: spacing.md }}>
         {m.skillsTitle}
       </AppText>
-      {skills.map((q) => (
-        <QuestRow key={q.key} title={q.title} lead={q.lead} href={q.href} done={q.done} xp={q.xp} locked={q.adultOnly && !adult} doneLabel={m.done} />
-      ))}
+      {skills.map(row)}
 
       <AppText variant="caption" muted style={{ marginTop: spacing.md }}>
         {m.badgesNote}

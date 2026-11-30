@@ -15,6 +15,7 @@ import { displayName, useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Icon } from '@/components/ui/Icon';
+import { IconLabel } from '@/components/ui/IconLabel';
 
 function Stat({ label, value, total, tab }: { label: string; value: number; total: number; tab: 'sheets' | 'challenges' | 'sos' }) {
   const { colors, spacing, radius } = useTheme();
@@ -77,12 +78,9 @@ export default function Profile() {
           <AppText variant="heading" numberOfLines={1} style={{ flex: 1 }} color={hasName ? colors.text : colors.textMuted}>
             {name}
           </AppText>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-            <Icon name="edit" size={14} color={colors.accentInk} />
-            <AppText variant="caption" color={colors.accentInk}>
-              {t.identity.edit}
-            </AppText>
-          </View>
+          <IconLabel icon="edit" color={colors.accentInk}>
+            {t.identity.edit}
+          </IconLabel>
         </Pressable>
         <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={t.nav.avatar}>
           <Avatar look={stored.look} size={150} />

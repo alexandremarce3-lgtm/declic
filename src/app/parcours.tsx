@@ -66,8 +66,8 @@ export default function Journey() {
   const all = groups.flatMap((g) => g.rows);
   const doneCount = all.filter((r) => r.status === 'done' || r.status === 'credited').length;
 
-  const icon: Record<Status, { glyph: IconName; color: string; label: string }> = {
-    done: { glyph: 'check', color: colors.success, label: '' },
+  const icon: Record<Status, { glyph: IconName; color: string; label: string; size?: number; stroke?: number }> = {
+    done: { glyph: 'check', color: colors.success, label: '', size: 20, stroke: 2.25 },
     credited: { glyph: 'diamond', color: colors.accentInk, label: t.journey.credited },
     todo: { glyph: 'radio', color: colors.textMuted, label: t.journey.todo },
     locked: { glyph: 'lock', color: colors.textMuted, label: t.journey.locked },
@@ -150,7 +150,7 @@ export default function Journey() {
                     })}
                   >
                     <View style={{ width: 24, alignItems: 'center' }}>
-                      <Icon name={s.glyph} size={s.glyph === 'check' ? 20 : 16} color={s.color} strokeWidth={s.glyph === 'check' ? 2.25 : 1.75} />
+                      <Icon name={s.glyph} size={s.size ?? 16} color={s.color} strokeWidth={s.stroke} />
                     </View>
                     <View style={{ flex: 1 }}>
                       <AppText style={{ fontSize: 15, lineHeight: 21 }}>{r.title}</AppText>

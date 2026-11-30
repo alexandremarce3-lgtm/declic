@@ -18,7 +18,6 @@ export function QuestRow({
   xp,
   n,
   locked,
-  doneLabel,
 }: {
   title: string;
   lead: string;
@@ -29,7 +28,6 @@ export function QuestRow({
   n?: number;
   /** Réservé aux majeurs : visible, mais estompé */
   locked?: boolean;
-  doneLabel: string;
 }) {
   const { colors, spacing, radius } = useTheme();
   const { t } = useI18n();
@@ -37,7 +35,7 @@ export function QuestRow({
     <Pressable
       onPress={() => router.push(href)}
       accessibilityRole="button"
-      accessibilityLabel={`${title}. ${lead}${done ? `. ${doneLabel}` : ''}`}
+      accessibilityLabel={`${title}. ${lead}${done ? `. ${t.collab.done}` : ''}`}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -77,9 +75,7 @@ export function QuestRow({
           {lead}
         </AppText>
       </View>
-      {done ? (
-        <Icon name="check" size={18} color={colors.success} strokeWidth={2.25} />
-      ) : (
+      {!done && (
         <AppText variant="mono" color={colors.accentInk}>
           {t.xp.gain(xp)}
         </AppText>
