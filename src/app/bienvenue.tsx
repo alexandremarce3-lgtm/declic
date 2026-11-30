@@ -7,6 +7,9 @@ import { Button, ChoiceCard } from '@/components/ui/Button';
 import { useI18n } from '@/i18n';
 import { useProgress, type Role } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
+import { Icon, type IconName } from '@/components/ui/Icon';
+
+const ROLE_ICONS: Record<Role, IconName> = { photographe: 'camera', modele: 'sparkle', both: 'swap' };
 
 type Step = 'role' | 'age' | 'privacy';
 
@@ -53,7 +56,7 @@ export default function Welcome() {
               key={r}
               title={o.roles[r].title}
               body={o.roles[r].body}
-              icon={<AppText variant="title">{o.roles[r].icon}</AppText>}
+              icon={<Icon name={ROLE_ICONS[r]} size={28} color={colors.primaryInk} />}
               selected={role === r}
               onPress={() => setRole(r)}
             />
@@ -81,7 +84,9 @@ export default function Welcome() {
           <AppText variant="display">{o.privacyTitle}</AppText>
           {o.privacyPoints.map((p) => (
             <View key={p} style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <AppText color={colors.success}>✓</AppText>
+              <View style={{ paddingTop: 2 }}>
+                <Icon name="check" size={20} color={colors.success} strokeWidth={2.25} />
+              </View>
               <AppText style={{ flex: 1 }}>{p}</AppText>
             </View>
           ))}

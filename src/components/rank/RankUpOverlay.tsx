@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Animated, Easing, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { useProgress } from '@/storage/progress';
@@ -6,6 +6,7 @@ import { HIT, palettes } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { RankBadge, rankStyle } from './RankBadge';
+import { useAnimatedValue } from '@/hooks/useAnimatedValue';
 
 const RAYS = 16;
 
@@ -18,10 +19,10 @@ export function RankUpOverlay() {
   const { t } = useI18n();
   const { rankUp, dismissRankUp } = useProgress();
 
-  const old = useRef(new Animated.Value(0)).current; // 0 → 1 : l'ancien disparaît
-  const pop = useRef(new Animated.Value(0)).current; // 0 → 1 : le nouveau arrive
-  const spin = useRef(new Animated.Value(0)).current; // rotation continue des rayons
-  const text = useRef(new Animated.Value(0)).current;
+  const old = useAnimatedValue(0); // 0 → 1 : l'ancien disparaît
+  const pop = useAnimatedValue(0); // 0 → 1 : le nouveau arrive
+  const spin = useAnimatedValue(0); // rotation continue des rayons
+  const text = useAnimatedValue(0);
 
   useEffect(() => {
     if (!rankUp) return;

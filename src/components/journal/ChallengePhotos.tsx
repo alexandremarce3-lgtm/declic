@@ -8,6 +8,7 @@ import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { PhotoViewer } from './PhotoViewer';
+import { Icon } from '../ui/Icon';
 
 /** Pellicule d'un défi : vignettes + bouton « Ajouter une photo » qui valide le défi. */
 export function ChallengePhotos({ challengeId }: { challengeId: string }) {
@@ -68,9 +69,9 @@ export function ChallengePhotos({ challengeId }: { challengeId: string }) {
             opacity: pressed || busy ? 0.7 : 1,
           })}
         >
-          {busy ? <ActivityIndicator color={colors.onPrimary} /> : null}
+          {busy ? <ActivityIndicator color={colors.onPrimary} /> : <Icon name="camera" size={16} color={colors.onPrimary} />}
           <AppText variant="caption" color={colors.onPrimary}>
-            ◎ {t.journal.addPhoto}
+            {t.journal.addPhoto}
           </AppText>
         </Pressable>
         {photos.length > 0 && (

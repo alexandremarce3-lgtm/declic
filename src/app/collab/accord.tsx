@@ -1,10 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { AdultGate } from '@/components/collab/AdultGate';
 import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
+import { Icon } from '@/components/ui/Icon';
+import { Stepper } from '@/components/ui/Stepper';
+import { FieldLabel, TextField } from '@/components/ui/TextField';
 import {
   ALLOWANCE_IDS,
   DIFFUSION_IDS,
@@ -20,7 +24,6 @@ import { useCollab } from '@/hooks/useCollab';
 import { useI18n } from '@/i18n';
 import { useAgreements } from '@/storage/agreements';
 import { displayName, useProgress } from '@/storage/progress';
-import { HIT, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -72,56 +75,6 @@ export default function AgreementForm() {
   const set = <K extends keyof Agreement>(k: K, v: Agreement[K]) => setA((x) => ({ ...x, [k]: v }));
   const toggle = <T extends string>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
-  const inputStyle = [type.body, { minHeight: HIT, paddingHorizontal: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }];
-
-  const Label = ({ children }: { children: string }) => (
-    <AppText variant="overline" muted style={{ marginTop: spacing.md }}>
-      {children}
-    </AppText>
-  );
-
-  const Chip = ({ label, on, onPress, sensitive }: { label: string; on: boolean; onPress: () => void; sensitive?: boolean }) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: on }}
-      style={{
-        minHeight: HIT - 8,
-        paddingHorizontal: spacing.md,
-        borderRadius: radius.pill,
-        justifyContent: 'center',
-        backgroundColor: on ? (sensitive ? colors.danger : colors.primary) : colors.surfaceAlt,
-      }}
-    >
-      <AppText variant="caption" color={on ? (sensitive ? colors.onDanger : colors.onPrimary) : colors.text}>
-        {on ? '✓ ' : ''}
-        {label}
-      </AppText>
-    </Pressable>
-  );
-
-  const Stepper = ({ value, onChange, min, max, step = 1, suffix }: { value: number; onChange: (n: number) => void; min: number; max: number; step?: number; suffix: string }) => {
-    const Btn = ({ d }: { d: number }) => (
-      <Pressable
-        onPress={() => onChange(Math.min(max, Math.max(min, value + d)))}
-        accessibilityRole="button"
-        accessibilityLabel={`${d > 0 ? '+' : '−'}${step} ${suffix}`}
-        style={{ width: HIT, height: HIT, borderRadius: HIT / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt }}
-      >
-        <AppText variant="title">{d > 0 ? '+' : '−'}</AppText>
-      </Pressable>
-    );
-    return (
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <Btn d={-step} />
-        <AppText variant="heading" style={{ minWidth: 100, textAlign: 'center' }} accessibilityLiveRegion="polite">
-          {value} {suffix}
-        </AppText>
-        <Btn d={step} />
-      </View>
-    );
-  };
-
   const ready = a.photographer.trim() && a.model.trim() && a.date.trim() && a.place.trim() && a.allowed.length > 0;
   const sensitive = isSensitive(a);
 
@@ -130,26 +83,26 @@ export default function AgreementForm() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + spacing.xl, gap: spacing.sm }}>
         <AppText muted>{c.formIntro}</AppText>
 
-        <Label>{c.fields.type}</Label>
+        <FieldLabel>{c.fields.type}</FieldLabel>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {PROJECT_IDS.map((p) => (
-            <Chip key={p} label={L.projectTypes[p]} sensitive={SENSITIVE_PROJECTS.includes(p)} on={a.projectType === p} onPress={() => set('projectType', p)} />
+            <Chip key={p} label={L.projectTypes[p]} tone={SENSITIVE_PROJECTS.includes(p) ? 'danger' : 'primary'} on={a.projectType === p} onPress={() => set('projectType', p)} />
           ))}
         </View>
-        {a.projectType === 'autre' && <TextInput value={a.projectOther} onChangeText={(v) => set('projectOther', v)} placeholder={c.placeholders.other} placeholderTextColor={colors.textMuted} style={inputStyle} />}
+        {a.projectType === 'autre' && <TextField value={a.projectOther} onChangeText={(v) => set('projectOther', v)} placeholder={c.placeholders.other} />}
 
-        <Label>{c.fields.people}</Label>
-        <TextInput value={a.photographer} onChangeText={(v) => set('photographer', v)} placeholder={c.placeholders.photographer} placeholderTextColor={colors.textMuted} style={inputStyle} maxLength={60} />
-        <TextInput value={a.model} onChangeText={(v) => set('model', v)} placeholder={c.placeholders.model} placeholderTextColor={colors.textMuted} style={inputStyle} maxLength={60} />
+        <FieldLabel>{c.fields.people}</FieldLabel>
+        <TextField value={a.photographer} onChangeText={(v) => set('photographer', v)} placeholder={c.placeholders.photographer} maxLength={60} />
+        <TextField value={a.model} onChangeText={(v) => set('model', v)} placeholder={c.placeholders.model} maxLength={60} />
 
-        <Label>{c.fields.when}</Label>
-        <TextInput value={a.date} onChangeText={(v) => set('date', v)} placeholder={c.placeholders.date} placeholderTextColor={colors.textMuted} style={inputStyle} maxLength={40} />
-        <TextInput value={a.place} onChangeText={(v) => set('place', v)} placeholder={c.placeholders.place} placeholderTextColor={colors.textMuted} style={inputStyle} maxLength={80} />
+        <FieldLabel>{c.fields.when}</FieldLabel>
+        <TextField value={a.date} onChangeText={(v) => set('date', v)} placeholder={c.placeholders.date} maxLength={40} />
+        <TextField value={a.place} onChangeText={(v) => set('place', v)} placeholder={c.placeholders.place} maxLength={80} />
 
-        <Label>{c.fields.allowed}</Label>
+        <FieldLabel>{c.fields.allowed}</FieldLabel>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {ALLOWANCE_IDS.map((x) => (
-            <Chip key={x} label={L.allowances[x]} sensitive={SENSITIVE_ALLOWANCES.includes(x)} on={a.allowed.includes(x)} onPress={() => set('allowed', toggle(a.allowed, x))} />
+            <Chip key={x} label={L.allowances[x]} tone={SENSITIVE_ALLOWANCES.includes(x) ? 'danger' : 'primary'} on={a.allowed.includes(x)} onPress={() => set('allowed', toggle(a.allowed, x))} />
           ))}
         </View>
         {sensitive && (
@@ -157,21 +110,13 @@ export default function AgreementForm() {
             <AppText variant="caption">{c.sensitiveWarning}</AppText>
           </View>
         )}
-        <TextInput
-          value={a.forbidden}
-          onChangeText={(v) => set('forbidden', v)}
-          placeholder={c.placeholders.forbidden}
-          placeholderTextColor={colors.textMuted}
-          multiline
-          style={[inputStyle, { minHeight: 80, paddingTop: spacing.sm, textAlignVertical: 'top' }]}
-          maxLength={400}
-        />
+        <TextField value={a.forbidden} onChangeText={(v) => set('forbidden', v)} placeholder={c.placeholders.forbidden} multiline maxLength={400} />
 
-        <Label>{c.fields.delivery}</Label>
+        <FieldLabel>{c.fields.delivery}</FieldLabel>
         <Stepper value={a.deliveryCount} onChange={(n) => set('deliveryCount', n)} min={1} max={100} suffix={c.units.photos} />
         <Stepper value={a.deliveryDays} onChange={(n) => set('deliveryDays', n)} min={7} max={180} step={7} suffix={c.units.days} />
 
-        <Label>{c.fields.diffusion}</Label>
+        <FieldLabel>{c.fields.diffusion}</FieldLabel>
         <View style={{ gap: spacing.sm }}>
           {DIFFUSION_IDS.map((d) => (
             <Chip key={d} label={L.diffusions[d]} on={a.diffusion.includes(d)} onPress={() => set('diffusion', toggle(a.diffusion, d))} />
@@ -179,9 +124,12 @@ export default function AgreementForm() {
           <Chip label={c.credit} on={a.credit} onPress={() => set('credit', !a.credit)} />
         </View>
         <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceAlt, gap: 4 }}>
-          <AppText variant="overline" color={colors.dangerInk}>
-            🔒 {c.alwaysForbidden}
-          </AppText>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            <Icon name="lock" size={14} color={colors.dangerInk} />
+            <AppText variant="overline" color={colors.dangerInk}>
+              {c.alwaysForbidden}
+            </AppText>
+          </View>
           {c.alwaysForbiddenItems.map((x) => (
             <AppText key={x} variant="caption">
               • {x}
@@ -189,7 +137,7 @@ export default function AgreementForm() {
           ))}
         </View>
 
-        <Label>{c.fields.duration}</Label>
+        <FieldLabel>{c.fields.duration}</FieldLabel>
         <Stepper value={a.durationYears} onChange={(n) => set('durationYears', n)} min={1} max={10} suffix={c.units.years} />
 
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>

@@ -3,19 +3,19 @@ import * as Print from 'expo-print';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useState } from 'react';
-import { Alert, ScrollView, TextInput, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { AdultGate } from '@/components/collab/AdultGate';
 import { SignaturePad } from '@/components/collab/SignaturePad';
 import { Button, ChoiceCard } from '@/components/ui/Button';
+import { TextField } from '@/components/ui/TextField';
 import { isSensitive, type Signature } from '@/content/collabModel';
 import { useCollab } from '@/hooks/useCollab';
 import { useI18n } from '@/i18n';
 import { agreementHtml } from '@/lib/agreementPdf';
 import { isSigned, useAgreements } from '@/storage/agreements';
 import { useProgress } from '@/storage/progress';
-import { HIT, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 type Party = 'photographer' | 'model';
@@ -179,14 +179,7 @@ function SignatureSlot({
       <AppText variant="overline" color={colors.accentInk}>
         {title}
       </AppText>
-      <TextInput
-        value={name}
-        onChangeText={setName}
-        placeholder={c.signName}
-        placeholderTextColor={colors.textMuted}
-        maxLength={60}
-        style={[type.body, { minHeight: HIT, paddingHorizontal: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, color: colors.text }]}
-      />
+      <TextField value={name} onChangeText={setName} placeholder={c.signName} maxLength={60} />
       <ChoiceCard role="checkbox" title={c.declareAdult} body={sensitive ? c.declareAdultSensitive : undefined} selected={adult} onPress={() => setAdult((v) => !v)} />
       <ChoiceCard role="checkbox" title={c.declareRead} selected={read} onPress={() => setRead((v) => !v)} />
       <SignaturePad onChange={setPaths} onDrawing={onDrawing} clearLabel={c.clearSignature} placeholder={c.signHere} />

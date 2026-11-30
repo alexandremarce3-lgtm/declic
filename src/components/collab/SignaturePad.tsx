@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PanResponder, Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/useTheme';
@@ -26,48 +26,57 @@ export function SignaturePad({
 }) {
   const { colors, spacing, radius } = useTheme();
   const [paths, setPaths] = useState<string[]>([]);
-  const current = useRef('');
-  const width = useRef(W);
-  const pt = (x: number, y: number) => `${((x * W) / width.current).toFixed(1)} ${y.toFixed(1)}`;
   const [live, setLive] = useState('');
+  // État lu par le geste, hors rendu
+  const g = useRef({ current: '', width: W, paths: [] as string[], onChange, onDrawing });
+  useEffect(() => {
+    g.current.onChange = onChange;
+    g.current.onDrawing = onDrawing;
+  }, [onChange, onDrawing]);
 
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
+  const commit = (next: string[]) => {
+    g.current.paths = next;
+    setPaths(next);
+    g.current.onChange(next);
+  };
+
+  // Les refs ne sont lues que dans les gestionnaires du geste, jamais pendant le rendu
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() => {
+    const pt = (x: number, y: number) => `${((x * W) / g.current.width).toFixed(1)} ${y.toFixed(1)}`;
+    return PanResponder.create({
         onStartShouldSetPanResponder: () => true,
         onMoveShouldSetPanResponder: () => true,
         onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: (e) => {
-          onDrawing?.(true);
+          g.current.onDrawing?.(true);
           const { locationX: x, locationY: y } = e.nativeEvent;
-          current.current = `M${pt(x, y)}`;
-          setLive(current.current);
+          g.current.current = `M${pt(x, y)}`;
+          setLive(g.current.current);
         },
         onPanResponderMove: (e) => {
           const { locationX: x, locationY: y } = e.nativeEvent;
-          current.current += ` L${pt(x, y)}`;
-          setLive(current.current);
+          g.current.current += ` L${pt(x, y)}`;
+          setLive(g.current.current);
         },
         onPanResponderRelease: () => {
-          onDrawing?.(false);
-          const stroke = current.current;
-          current.current = '';
+          g.current.onDrawing?.(false);
+          const stroke = g.current.current;
+          g.current.current = '';
           setLive('');
-          setPaths((p) => {
-            const next = [...p, stroke];
-            onChange(next);
-            return next;
-          });
+          const next = [...g.current.paths, stroke];
+          g.current.paths = next;
+          setPaths(next);
+          g.current.onChange(next);
         },
-      }),
-    [onChange, onDrawing],
-  );
+      });
+  });
 
   return (
     <View style={{ gap: spacing.xs }}>
       <View
         {...pan.panHandlers}
-        onLayout={(e) => (width.current = e.nativeEvent.layout.width || W)}
+        onLayout={(e) => (g.current.width = e.nativeEvent.layout.width || W)}
         accessible
         accessibilityLabel={placeholder}
         style={{ height: H, borderRadius: radius.md, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.border, backgroundColor: colors.surface, overflow: 'hidden' }}
@@ -88,10 +97,7 @@ export function SignaturePad({
       </View>
       {paths.length > 0 && (
         <Pressable
-          onPress={() => {
-            setPaths([]);
-            onChange([]);
-          }}
+          onPress={() => commit([])}
           accessibilityRole="button"
           hitSlop={8}
           style={{ alignSelf: 'flex-end' }}

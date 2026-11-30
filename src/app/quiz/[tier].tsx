@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { XpBar } from '@/components/rank/XpBar';
+import { Button } from '@/components/ui/Button';
 import type { TierId } from '@/content';
 import { useTiers } from '@/hooks/useTiers';
 import { useI18n } from '@/i18n';
@@ -72,28 +73,6 @@ export default function QuizScreen() {
     } else setEarned(0);
     setPhase('result');
   };
-
-  const Button = ({ label, onPress, primary = true }: { label: string; onPress: () => void; primary?: boolean }) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      style={({ pressed }) => ({
-        minHeight: HIT,
-        paddingHorizontal: spacing.lg,
-        borderRadius: radius.pill,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: primary ? colors.accent : 'transparent',
-        borderWidth: primary ? 0 : 1,
-        borderColor: colors.border,
-        opacity: pressed ? 0.8 : 1,
-      })}
-    >
-      <AppText variant="mono" color={primary ? colors.onAccent : colors.text}>
-        {label}
-      </AppText>
-    </Pressable>
-  );
 
   const body = (() => {
     if (phase === 'intro')
@@ -212,7 +191,7 @@ export default function QuizScreen() {
           </View>
         )}
         {!passed && <Button label={t.quiz.retry} onPress={start} />}
-        <Button label={t.quiz.done} onPress={() => router.navigate('/')} primary={passed} />
+        <Button label={t.quiz.done} onPress={() => router.navigate('/')} kind={passed ? 'primary' : 'secondary'} />
       </View>
     );
   })();

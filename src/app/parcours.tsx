@@ -10,6 +10,7 @@ import { TIERS } from '@/lib/tiers';
 import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { Icon, type IconName } from '@/components/ui/Icon';
 
 type Tab = 'sheets' | 'challenges' | 'sos';
 type Status = 'done' | 'credited' | 'todo' | 'locked';
@@ -65,11 +66,11 @@ export default function Journey() {
   const all = groups.flatMap((g) => g.rows);
   const doneCount = all.filter((r) => r.status === 'done' || r.status === 'credited').length;
 
-  const icon: Record<Status, { glyph: string; color: string; label: string }> = {
-    done: { glyph: '✓', color: colors.success, label: '' },
-    credited: { glyph: '◇', color: colors.accentInk, label: t.journey.credited },
-    todo: { glyph: '○', color: colors.textMuted, label: t.journey.todo },
-    locked: { glyph: '🔒', color: colors.textMuted, label: t.journey.locked },
+  const icon: Record<Status, { glyph: IconName; color: string; label: string }> = {
+    done: { glyph: 'check', color: colors.success, label: '' },
+    credited: { glyph: 'diamond', color: colors.accentInk, label: t.journey.credited },
+    todo: { glyph: 'radio', color: colors.textMuted, label: t.journey.todo },
+    locked: { glyph: 'lock', color: colors.textMuted, label: t.journey.locked },
   };
 
   return (
@@ -148,9 +149,9 @@ export default function Journey() {
                       opacity: r.status === 'locked' ? 0.5 : pressed ? 0.6 : 1,
                     })}
                   >
-                    <AppText variant="heading" color={s.color} style={{ width: 24, textAlign: 'center' }}>
-                      {s.glyph}
-                    </AppText>
+                    <View style={{ width: 24, alignItems: 'center' }}>
+                      <Icon name={s.glyph} size={s.glyph === 'check' ? 20 : 16} color={s.color} strokeWidth={s.glyph === 'check' ? 2.25 : 1.75} />
+                    </View>
                     <View style={{ flex: 1 }}>
                       <AppText style={{ fontSize: 15, lineHeight: 21 }}>{r.title}</AppText>
                       {sub ? (
@@ -160,9 +161,7 @@ export default function Journey() {
                       ) : null}
                     </View>
                     {!disabled && (
-                      <AppText variant="heading" muted>
-                        ›
-                      </AppText>
+                      <Icon name="chevronRight" size={18} color={colors.textMuted} />
                     )}
                   </Pressable>
                 );

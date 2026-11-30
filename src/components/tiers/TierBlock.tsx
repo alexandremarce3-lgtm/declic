@@ -10,6 +10,7 @@ import { AppText } from '../AppText';
 import { XpBar } from '../rank/XpBar';
 import { SheetCard } from '../SheetCard';
 import { SituationCard } from '../SituationCard';
+import { Icon } from '../ui/Icon';
 
 const openSheet = (id: string) => router.push({ pathname: '/fiche/[id]', params: { id } });
 
@@ -63,9 +64,12 @@ export function TierBlock({ status }: { status: TierStatus }) {
           <AppText variant="overline" color={locked ? colors.textMuted : colors.primaryInk}>
             {t.tiers.levels[status.id]}
           </AppText>
-          <AppText variant="overline" color={locked ? colors.dangerInk : colors.textMuted}>
-            {locked ? `🔒 ${t.tiers.locked}` : status.reason ? t.tiers.unlockedBy[status.reason].toUpperCase() : ''}
-          </AppText>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            {locked && <Icon name="lock" size={13} color={colors.dangerInk} />}
+            <AppText variant="overline" color={locked ? colors.dangerInk : colors.textMuted}>
+              {locked ? t.tiers.locked : status.reason ? t.tiers.unlockedBy[status.reason].toUpperCase() : ''}
+            </AppText>
+          </View>
         </View>
         <AppText variant="title" accessibilityRole="header" color={locked ? colors.textMuted : colors.text}>
           {name}
@@ -101,9 +105,7 @@ export function TierBlock({ status }: { status: TierStatus }) {
             opacity: pressed ? 0.85 : 1,
           })}
         >
-          <AppText variant="title" color={colors.onAccent}>
-            ⇪
-          </AppText>
+          <Icon name="unlock" size={26} color={colors.onAccent} />
           <View style={{ flex: 1 }}>
             <AppText variant="heading" color={colors.onAccent}>
               {t.quiz.cta}
@@ -112,9 +114,7 @@ export function TierBlock({ status }: { status: TierStatus }) {
               {t.quiz.ctaLead(QUIZ_LENGTH, nextName)}
             </AppText>
           </View>
-          <AppText variant="heading" color={colors.onAccent}>
-            ›
-          </AppText>
+          <Icon name="chevronRight" size={18} color={colors.onAccent} />
         </Pressable>
       )}
 

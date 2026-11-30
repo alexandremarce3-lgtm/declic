@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, AppState, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -12,6 +12,7 @@ import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { AchievementBadge } from './AchievementBadge';
 import { achievementText } from './achievementText';
+import { useAnimatedValue } from '@/hooks/useAnimatedValue';
 
 type Toast = { achievement: Achievement; extra: number };
 
@@ -24,12 +25,14 @@ export function AchievementWatcher() {
   const { colors, spacing, radius } = useTheme();
   const { t, catalog } = useI18n();
   const insets = useSafeAreaInsets();
-  const { ready, unlockAchievements, bump } = useProgress();
+  const { ready, stored, unlockAchievements, bump } = useProgress();
+  // Rien n'est annoncé pendant l'accueil : le premier succès attend la fin de « Bienvenue »
+  const onboarded = Boolean(stored.profile.onboardedAt);
   const journal = useJournal();
   const { achievements } = useGameState();
 
   const [queue, setQueue] = useState<Toast[]>([]);
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useAnimatedValue(0);
 
   // Heure de la visite → Noctambule / Heure bleue
   useEffect(() => {
@@ -46,15 +49,17 @@ export function AchievementWatcher() {
 
   // Déblocage
   useEffect(() => {
-    if (!ready || !journal.ready) return;
+    if (!ready || !journal.ready || !onboarded) return;
     const candidates = achievements.filter((a) => a.earned && !a.unlocked).map((a) => a.id);
     if (!candidates.length) return;
     const fresh = unlockAchievements(candidates);
     if (!fresh.length) return;
     const found = achievements.filter((a) => fresh.includes(a.id));
+    // File d'annonces alimentée par un changement de progression (événement, pas un état dérivé)
     // Rattrapage (mise à jour de l'app) : un seul toast résumé au lieu d'une avalanche
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setQueue((q) => (found.length > 3 ? [...q, { achievement: found[0], extra: found.length - 1 }] : [...q, ...found.map((a) => ({ achievement: a, extra: 0 }))]));
-  }, [achievements, ready, journal.ready, unlockAchievements]);
+  }, [achievements, ready, journal.ready, onboarded, unlockAchievements]);
 
   // Affichage séquentiel
   const current = queue[0];

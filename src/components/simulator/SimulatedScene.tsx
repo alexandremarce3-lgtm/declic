@@ -1,6 +1,7 @@
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { exposureOffset, type ExposureSettings } from '@/lib/exposure';
+import { useAnimatedValue } from '@/hooks/useAnimatedValue';
 
 /**
  * « Photo » simulée, dessinée uniquement avec des View (aucune dépendance native) :
@@ -87,7 +88,7 @@ function SceneBase({ settings, width, light = 0 }: { settings: ExposureSettings;
       : { backgroundColor: '#000000', opacity: Math.min(0.92, -stops * 0.22) };
 
   // Balle en mouvement continu (va-et-vient).
-  const move = useRef(new Animated.Value(0)).current;
+  const move = useAnimatedValue(0);
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([

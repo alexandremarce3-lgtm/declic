@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { HIT } from '@/theme/tokens';
@@ -34,21 +34,21 @@ export function ThirdsViewfinder() {
   const [width, setWidth] = useState(0);
   const [pos, setPos] = useState({ x: 0.5, y: 0.5 });
   const [grid, setGrid] = useState(true);
+  // Lus par le geste (hors rendu) : mis à jour là où la valeur change
   const start = useRef(pos);
   const current = useRef(pos);
-  current.current = pos;
   const last = useRef<boolean>(false);
-  const size = useRef({ w: 1 });
-  size.current.w = Math.max(1, width);
+  const size = useRef(1);
 
   const { t } = useI18n();
   const v = t.thirds;
   const verdictKey = judge(pos.x, pos.y);
   const verdict = { ...v.verdicts[verdictKey], good: GOOD[verdictKey] };
 
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
+  // Les refs ne sont lues que dans les gestionnaires du geste, jamais pendant le rendu
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() =>
+    PanResponder.create({
         onStartShouldSetPanResponder: () => true,
         onMoveShouldSetPanResponder: () => true,
         onPanResponderTerminationRequest: () => false, // garde le geste face au ScrollView
@@ -56,15 +56,15 @@ export function ThirdsViewfinder() {
           start.current = current.current;
         },
         onPanResponderMove: (_, g) => {
-          const x = Math.min(0.95, Math.max(0.05, start.current.x + g.dx / size.current.w));
+          const x = Math.min(0.95, Math.max(0.05, start.current.x + g.dx / size.current));
           const y = Math.min(0.92, Math.max(0.08, start.current.y + g.dy / H));
           const good = judge(x, y) === 'strong';
           if (good && !last.current) Haptics.selectionAsync().catch(() => {});
           last.current = good;
-          setPos({ x, y });
+          current.current = { x, y };
+          setPos(current.current);
         },
       }),
-    [],
   );
 
   return (
@@ -95,7 +95,10 @@ export function ThirdsViewfinder() {
       </View>
 
       <View
-        onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+        onLayout={(e) => {
+          size.current = Math.max(1, e.nativeEvent.layout.width);
+          setWidth(e.nativeEvent.layout.width);
+        }}
         style={styles.frame}
         accessible
         accessibilityLabel={v.a11y(verdict.title)}
@@ -144,7 +147,10 @@ export function ThirdsViewfinder() {
       </View>
 
       <Pressable
-        onPress={() => setPos({ x: 0.5, y: 0.5 })}
+        onPress={() => {
+          current.current = { x: 0.5, y: 0.5 };
+          setPos(current.current);
+        }}
         accessibilityRole="button"
         style={({ pressed }) => ({ minHeight: HIT, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
       >

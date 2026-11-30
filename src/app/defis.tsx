@@ -13,6 +13,7 @@ import { useI18n } from '@/i18n';
 import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { Icon } from '@/components/ui/Icon';
 
 function ChallengeCard({ item, expanded, onToggleExpand }: { item: Challenge; expanded: boolean; onToggleExpand: () => void }) {
   const { colors, spacing, radius } = useTheme();
@@ -126,9 +127,12 @@ function TierHeader({ tier, locked }: { tier: TierId; locked: boolean }) {
   const { t } = useI18n();
   return (
     <View style={{ marginTop: spacing.md, gap: 2 }}>
-      <AppText variant="overline" color={locked ? colors.dangerInk : colors.primaryInk}>
-        {locked ? `🔒 ${t.tiers.levels[tier]}` : t.tiers.levels[tier]}
-      </AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+        {locked && <Icon name="lock" size={13} color={colors.dangerInk} />}
+        <AppText variant="overline" color={locked ? colors.dangerInk : colors.primaryInk}>
+          {t.tiers.levels[tier]}
+        </AppText>
+      </View>
       <AppText variant="title" accessibilityRole="header" color={locked ? colors.textMuted : colors.text}>
         {t.tiers.names[tier]}
       </AppText>
@@ -150,7 +154,12 @@ function LockedChallenge({ item }: { item: Challenge }) {
       accessibilityLabel={t.tiers.lockedA11y(item.title)}
       style={{ padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, gap: spacing.xs, opacity: 0.55 }}
     >
-      <AppText variant="heading">🔒 {item.title}</AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+        <Icon name="lock" size={16} color={colors.textMuted} />
+        <AppText variant="heading" style={{ flex: 1 }}>
+          {item.title}
+        </AppText>
+      </View>
       <AppText variant="caption" muted numberOfLines={2}>
         {item.brief}
       </AppText>

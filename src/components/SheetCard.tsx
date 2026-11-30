@@ -5,6 +5,7 @@ import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from './AppText';
+import { Icon } from './ui/Icon';
 
 /** Ligne du sommaire pour une fiche. Verrouillée : grisée et inactive. */
 export function SheetCard({ sheet, number, onPress, locked }: { sheet: Sheet; number: number; onPress: () => void; locked?: boolean }) {
@@ -46,9 +47,13 @@ export function SheetCard({ sheet, number, onPress, locked }: { sheet: Sheet; nu
           justifyContent: 'center',
         }}
       >
-        <AppText variant="heading" color={locked ? colors.textMuted : colors.primaryInk}>
-          {locked ? '🔒' : sheet.glyph}
-        </AppText>
+        {locked ? (
+          <Icon name="lock" size={20} color={colors.textMuted} />
+        ) : (
+          <AppText variant="heading" color={colors.primaryInk}>
+            {sheet.glyph}
+          </AppText>
+        )}
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="caption" muted>
@@ -61,9 +66,7 @@ export function SheetCard({ sheet, number, onPress, locked }: { sheet: Sheet; nu
         </AppText>
       </View>
       {!locked && (
-        <AppText variant="heading" color={read || credited ? colors.success : colors.textMuted}>
-          {read ? '✓' : credited ? '◇' : '›'}
-        </AppText>
+        <Icon name={read ? 'check' : credited ? 'diamond' : 'chevronRight'} size={20} color={read || credited ? colors.success : colors.textMuted} strokeWidth={read ? 2.25 : 1.75} />
       )}
     </Pressable>
   );

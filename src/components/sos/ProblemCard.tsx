@@ -8,6 +8,8 @@ import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { StepsList } from '../sheet/StepsList';
+import { Icon } from '../ui/Icon';
+import { ProblemGlyph } from './ProblemGlyph';
 
 function CauseDetail({ cause }: { cause: Cause }) {
   const { colors, spacing, radius } = useTheme();
@@ -31,9 +33,12 @@ function CauseDetail({ cause }: { cause: Cause }) {
         accessible
         accessibilityLabel={t.sos.quickA11y(cause.quick)}
       >
-        <AppText variant="caption" color={colors.onDanger}>
-          ⚡ {cause.quick}
-        </AppText>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+          <Icon name="flash" size={14} color={colors.onDanger} />
+          <AppText variant="caption" color={colors.onDanger} style={{ flexShrink: 1 }}>
+            {cause.quick}
+          </AppText>
+        </View>
       </View>
 
       <StepsList title={t.sos.solutions} items={cause.fixes} ordered />
@@ -111,9 +116,7 @@ export function ProblemCard({ problem, initiallyOpen }: { problem: Problem; init
             justifyContent: 'center',
           }}
         >
-          <AppText variant="title" color={colors.dangerInk}>
-            {problem.glyph}
-          </AppText>
+          <ProblemGlyph id={problem.id} glyph={problem.glyph} size={24} color={colors.dangerInk} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="heading">{problem.title}</AppText>
@@ -121,9 +124,9 @@ export function ProblemCard({ problem, initiallyOpen }: { problem: Problem; init
             {problem.symptom}
           </AppText>
         </View>
-        <AppText variant="heading" muted style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}>
-          ›
-        </AppText>
+        <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}>
+          <Icon name="chevronRight" size={18} color={colors.textMuted} />
+        </View>
       </Pressable>
 
       {open && (

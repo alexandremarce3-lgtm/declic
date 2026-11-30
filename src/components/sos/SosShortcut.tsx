@@ -4,6 +4,8 @@ import { useI18n } from '@/i18n';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
+import { Icon } from '../ui/Icon';
+import { ProblemGlyph } from './ProblemGlyph';
 
 /** Accès rapide au diagnostic depuis l'accueil : un bouton par symptôme. */
 export function SosShortcut() {
@@ -39,9 +41,7 @@ export function SosShortcut() {
             {t.sos.shortcutLead}
           </AppText>
         </View>
-        <AppText variant="heading" muted>
-          ›
-        </AppText>
+        <Icon name="chevronRight" size={18} color={colors.textMuted} />
       </Pressable>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -62,9 +62,7 @@ export function SosShortcut() {
               opacity: pressed ? 0.6 : 1,
             })}
           >
-            <AppText variant="caption" color={colors.dangerInk}>
-              {p.glyph}
-            </AppText>
+            <ProblemGlyph id={p.id} glyph={p.glyph} size={14} color={colors.dangerInk} />
             <AppText variant="caption">{p.short}</AppText>
           </Pressable>
         ))}

@@ -1,7 +1,8 @@
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
+import { QuestRow } from '@/components/QuestRow';
 import { AdultGate } from '@/components/collab/AdultGate';
 import { Button } from '@/components/ui/Button';
 import { useCollab } from '@/hooks/useCollab';
@@ -9,8 +10,8 @@ import { useI18n } from '@/i18n';
 import { QUEST_XP } from '@/lib/xp';
 import { isSigned, useAgreements } from '@/storage/agreements';
 import { useProgress } from '@/storage/progress';
-import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { PrivacyNote } from '@/components/ui/PrivacyNote';
 
 /** « Collaborer en confiance » : les règles (FAQ, charte) puis les accords (Contrat-Minute). */
 export default function CollabHub() {
@@ -22,44 +23,6 @@ export default function CollabHub() {
   const { projectTypes } = useCollab();
   const insets = useSafeAreaInsets();
 
-  const Step = ({ n, title, lead, quest, href }: { n: number; title: string; lead: string; quest: string; href: Href }) => {
-    const done = isQuestDone(quest);
-    return (
-      <Pressable
-        onPress={() => router.push(href)}
-        accessibilityRole="button"
-        accessibilityLabel={`${title}. ${lead}${done ? `. ${c.done}` : ''}`}
-        style={({ pressed }) => ({
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: spacing.md,
-          minHeight: HIT + spacing.lg,
-          padding: spacing.md,
-          borderRadius: radius.lg,
-          backgroundColor: colors.surface,
-          borderWidth: 1,
-          borderColor: done ? colors.success : colors.border,
-          opacity: pressed ? 0.7 : 1,
-        })}
-      >
-        <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? colors.primary : colors.surfaceAlt }}>
-          <AppText variant="heading" color={done ? colors.onPrimary : colors.text}>
-            {done ? '✓' : n}
-          </AppText>
-        </View>
-        <View style={{ flex: 1 }}>
-          <AppText variant="heading">{title}</AppText>
-          <AppText variant="caption" muted>
-            {lead}
-          </AppText>
-        </View>
-        <AppText variant="mono" color={done ? colors.success : colors.accentInk}>
-          {done ? '✓' : t.xp.gain(QUEST_XP[quest] ?? 0)}
-        </AppText>
-      </Pressable>
-    );
-  };
-
   return (
     <AdultGate>
       <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + spacing.xl, gap: spacing.md }}>
@@ -68,13 +31,13 @@ export default function CollabHub() {
         <AppText variant="overline" muted accessibilityRole="header">
           {c.rulesTitle}
         </AppText>
-        <Step n={1} title={c.faqTitle} lead={c.faqLead} quest="faq-tfp" href="/collab/faq" />
-        <Step n={2} title={c.charterTitle} lead={c.charterLead} quest="charte-tfp" href="/collab/charte" />
+        <QuestRow n={1} title={c.faqTitle} lead={c.faqLead} href="/collab/faq" done={isQuestDone('faq-tfp')} xp={QUEST_XP['faq-tfp']} doneLabel={c.done} />
+        <QuestRow n={2} title={c.charterTitle} lead={c.charterLead} href="/collab/charte" done={isQuestDone('charte-tfp')} xp={QUEST_XP['charte-tfp']} doneLabel={c.done} />
 
         <AppText variant="overline" muted accessibilityRole="header" style={{ marginTop: spacing.md }}>
           {c.agreementsTitle}
         </AppText>
-        <Button label={`＋ ${c.newAgreement}`} onPress={() => router.push('/collab/accord')} />
+        <Button label={c.newAgreement} icon="plus" onPress={() => router.push('/collab/accord')} />
         {!isQuestDone('premier-accord') && (
           <AppText variant="caption" muted style={{ textAlign: 'center' }}>
             {c.firstAgreementXp(QUEST_XP['premier-accord'])}
@@ -116,9 +79,9 @@ export default function CollabHub() {
           })
         )}
 
-        <AppText variant="caption" muted style={{ marginTop: spacing.md }}>
-          🔒 {c.localNote}
-        </AppText>
+        <View style={{ marginTop: spacing.md }}>
+          <PrivacyNote>{c.localNote}</PrivacyNote>
+        </View>
       </ScrollView>
     </AdultGate>
   );

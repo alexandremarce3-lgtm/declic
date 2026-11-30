@@ -2,16 +2,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { useEffect, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, Switch, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { useI18n } from '@/i18n';
 import { buildBackup, formatBytes, parseBackup } from '@/lib/backup';
 import { useJournal } from '@/storage/journal';
 import { useProgress } from '@/storage/progress';
-import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { PrivacyNote } from '@/components/ui/PrivacyNote';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
 
 const LAST_KEY = '@declic/last-backup';
 
@@ -20,7 +22,7 @@ const LAST_KEY = '@declic/last-backup';
  * puis l'importer sur ce téléphone ou un autre. Aucun compte, aucun serveur.
  */
 export default function BackupScreen() {
-  const { colors, spacing, radius } = useTheme();
+  const { colors, spacing } = useTheme();
   const { t } = useI18n();
   const b = t.backup;
   const { stored, restore } = useProgress();
@@ -92,38 +94,6 @@ export default function BackupScreen() {
     }
   };
 
-  const Card = ({ children }: { children: ReactNode }) => (
-    <View style={{ padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, gap: spacing.md }}>
-      {children}
-    </View>
-  );
-
-  const Action = ({ label, onPress, kind, primary }: { label: string; onPress: () => void; kind: 'export' | 'import'; primary?: boolean }) => (
-    <Pressable
-      onPress={onPress}
-      disabled={busy !== null}
-      accessibilityRole="button"
-      accessibilityState={{ busy: busy === kind, disabled: busy !== null }}
-      style={({ pressed }) => ({
-        minHeight: HIT,
-        borderRadius: radius.pill,
-        flexDirection: 'row',
-        gap: spacing.sm,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: primary ? colors.accent : 'transparent',
-        borderWidth: primary ? 0 : 1.5,
-        borderColor: colors.text,
-        opacity: pressed || (busy && busy !== kind) ? 0.6 : 1,
-      })}
-    >
-      {busy === kind && <ActivityIndicator color={primary ? colors.onAccent : colors.text} />}
-      <AppText variant="mono" color={primary ? colors.onAccent : colors.text}>
-        {label}
-      </AppText>
-    </Pressable>
-  );
-
   return (
     <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + spacing.xl, gap: spacing.lg }}>
       <AppText muted>{b.intro}</AppText>
@@ -148,7 +118,7 @@ export default function BackupScreen() {
             accessibilityLabel={b.withPhotos(journal.entries.length)}
           />
         </View>
-        <Action label={b.exportCta} onPress={doExport} kind="export" primary />
+        <Button label={b.exportCta} onPress={doExport} icon="download" busy={busy === 'export'} disabled={busy !== null} />
         <AppText variant="caption" muted>
           {last ? b.lastExport(t.journal.date(last)) : b.neverExported}
         </AppText>
@@ -159,12 +129,10 @@ export default function BackupScreen() {
           {b.importTitle.toUpperCase()}
         </AppText>
         <AppText>{b.importBody}</AppText>
-        <Action label={b.importCta} onPress={doImport} kind="import" />
+        <Button label={b.importCta} onPress={doImport} kind="secondary" busy={busy === 'import'} disabled={busy !== null} />
       </Card>
 
-      <AppText variant="caption" muted>
-        🔒 {b.privacy}
-      </AppText>
+      <PrivacyNote>{b.privacy}</PrivacyNote>
     </ScrollView>
   );
 }

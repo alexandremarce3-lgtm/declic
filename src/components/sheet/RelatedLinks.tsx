@@ -6,6 +6,7 @@ import { useProgress } from '@/storage/progress';
 import { HIT } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
+import { Icon } from '../ui/Icon';
 
 type Link = { key: string; isChallenge: boolean; title: string; done?: boolean; locked: boolean; onPress: () => void };
 
@@ -66,9 +67,7 @@ export function RelatedLinks({ sheets = [], challenges = [] }: { sheets?: string
               {l.title}
             </AppText>
           </View>
-          <AppText variant="heading" color={l.done ? colors.success : colors.textMuted}>
-            {l.locked ? '🔒' : l.done ? '✓' : '›'}
-          </AppText>
+          <Icon name={l.locked ? 'lock' : l.done ? 'check' : 'chevronRight'} size={18} color={l.done ? colors.success : colors.textMuted} />
         </Pressable>
       ))}
     </View>

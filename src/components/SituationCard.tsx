@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n';
 import { useProgress } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from './AppText';
+import { Icon } from './ui/Icon';
 
 /** Carte compacte pour la grille « Situations » du sommaire. */
 export function SituationCard({ sheet, onPress, locked }: { sheet: Sheet; onPress: () => void; locked?: boolean }) {
@@ -42,9 +43,13 @@ export function SituationCard({ sheet, onPress, locked }: { sheet: Sheet; onPres
           justifyContent: 'center',
         }}
       >
-        <AppText variant="heading" color={colors.primaryInk}>
-          {locked ? '🔒' : sheet.glyph}
-        </AppText>
+        {locked ? (
+          <Icon name="lock" size={20} color={colors.textMuted} />
+        ) : (
+          <AppText variant="heading" color={colors.primaryInk}>
+            {sheet.glyph}
+          </AppText>
+        )}
       </View>
       <View style={{ gap: 2 }}>
         <AppText variant="heading" style={{ fontSize: 16, lineHeight: 21 }}>
