@@ -105,7 +105,7 @@ export const expert: Sheet[] = [
         kind: 'tip',
         body: "La vitesse règle la lumière ambiante, la puissance du flash règle le sujet : deux expositions en une seule image.",
       },
-      { kind: 'related', sheets: ['portrait', 'lumiere-naturelle'], challenges: ['flash-plein-jour'] },
+      { kind: 'related', sheets: ['portrait', 'lumiere-portrait'], challenges: ['flash-plein-jour'] },
     ],
   },
   {

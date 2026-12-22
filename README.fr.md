@@ -70,6 +70,7 @@ src/
 │     ├─ ExposureSimulator.tsx  # Triangle d'exposition (focus, preset, light)
 │     ├─ SimulatedScene.tsx     # « photo » en View : flou, traînée, grain, luminosité
 │     ├─ MeteringDemo.tsx       # Cellule 18 % et correction +/−
+│     ├─ LightingStudio.tsx     # Source déplacée autour d'un buste 3D (vues précalculées, voir scripts/studio)
 │     └─ StopSlider.tsx
 ├─ content/                 # Contenu pédagogique, séparé du code
 │  ├─ types.ts              # Sheet, Block, Challenge, Problem, Section, ContentPack
@@ -92,7 +93,7 @@ src/
 
 - **Une fiche** : un objet `Sheet` dans le fichier de sa section (`src/content/sheets/`).
   Elle apparaît automatiquement dans le sommaire, sans toucher aux écrans.
-- **Un bloc** : `text`, `tip`, `simulator`, `metering`, `settings`, `steps`, `related`, `comingSoon`.
+- **Un bloc** : `text`, `tip`, `simulator`, `metering`, `lighting`, `settings`, `steps`, `related`, `comingSoon`.
 - **Un nouveau type de bloc** : l'ajouter à `Block` (`types.ts`) puis dans `SheetBlock.tsx`
   (le compilateur signale l'oubli).
 - **Un défi** : une entrée dans `src/content/challenges.ts`. Ne jamais renommer un `id` publié :
@@ -126,7 +127,7 @@ le barème (`src/lib/ranks.ts`) peut changer sans migration. Décocher un défi 
 | Palier | Contenu | S'ouvre… |
 | --- | --- | --- |
 | Fondamental | 4 fiches, 3 défis (100 XP) | dès le départ |
-| Avancé | 8 fiches, 6 défis (200 XP) | rang B, **ou** toutes les fiches fondamentales lues, **ou** test Fondamental réussi |
+| Avancé | 9 fiches, 6 défis (210 XP) | rang B, **ou** toutes les fiches fondamentales lues, **ou** test Fondamental réussi |
 | Expert | 5 fiches, 6 défis (170 XP) | rang A ou S, **ou** test Avancé réussi |
 
 Chaque fiche et chaque défi porte un champ `tier`. Règles dans `src/lib/tiers.ts`.
@@ -137,7 +138,7 @@ Réussite : palier suivant ouvert, et les fiches / défis non faits du palier te
 (`credited` dans la progression) : leur XP est acquise, sans les marquer comme lus ou photographiés.
 Les faire ensuite ne rapporte rien de plus.
 
-XP maximale : 470 (contenu) + 75 (SOS) + 130 (jalons et secrets) = 675, le rang S (600) est donc atteignable.
+XP maximale : 480 (contenu) + 75 (SOS) + 130 (jalons et secrets) = 685, le rang S (600) est donc atteignable.
 
 ## Carnet, avatar et succès
 

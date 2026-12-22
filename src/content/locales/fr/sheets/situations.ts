@@ -39,7 +39,7 @@ export const situations: Sheet[] = [
         label: 'À éviter',
         body: 'Le soleil de midi en plein visage : ombres dures et yeux plissés.',
       },
-      { kind: 'related', sheets: ['ouverture'], challenges: ['fond-flou'] },
+      { kind: 'related', sheets: ['ouverture', 'lumiere-portrait'], challenges: ['fond-flou'] },
     ],
   },
   {

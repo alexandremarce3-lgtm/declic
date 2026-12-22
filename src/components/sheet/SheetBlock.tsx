@@ -3,6 +3,7 @@ import { useI18n } from '@/i18n';
 import { AppText } from '../AppText';
 import { Callout } from '../Callout';
 import { ExposureSimulator } from '../simulator/ExposureSimulator';
+import { LightingStudio } from '../simulator/LightingStudio';
 import { MeteringDemo } from '../simulator/MeteringDemo';
 import { ThirdsViewfinder } from '../simulator/ThirdsViewfinder';
 import { RelatedLinks } from './RelatedLinks';
@@ -31,6 +32,8 @@ export function SheetBlock({ block }: { block: Block }) {
       return <Compare title={block.title} items={block.items} />;
     case 'metering':
       return <MeteringDemo />;
+    case 'lighting':
+      return <LightingStudio />;
     case 'thirds':
       return <ThirdsViewfinder />;
     case 'settings':

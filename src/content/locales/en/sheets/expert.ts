@@ -97,7 +97,7 @@ export const expert: Sheet[] = [
         ],
       },
       { kind: 'tip', body: 'Shutter speed controls the ambient light, flash power controls the subject: two exposures in one image.' },
-      { kind: 'related', sheets: ['portrait', 'lumiere-naturelle'], challenges: ['flash-plein-jour'] },
+      { kind: 'related', sheets: ['portrait', 'lumiere-portrait'], challenges: ['flash-plein-jour'] },
     ],
   },
   {

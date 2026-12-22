@@ -2,7 +2,7 @@
   "expo": {
     "name": "Déclic",
     "slug": "declic",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "scheme": "declic",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

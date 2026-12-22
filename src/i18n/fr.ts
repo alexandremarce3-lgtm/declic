@@ -624,6 +624,36 @@ export const fr = {
       `Scène ${scene}, correction ${ev}. ${ok ? 'Bien exposée.' : 'Mal exposée.'}`,
   },
 
+  lighting: {
+    title: 'STUDIO · DÉPLACEZ LA LUMIÈRE',
+    plan: 'Dessus',
+    side: 'De côté',
+    angleLabel: 'Position autour du visage',
+    heightLabel: 'Hauteur',
+    left: 'Par la gauche',
+    right: 'Par la droite',
+    low: 'Bas',
+    high: 'Haut',
+    angle: (deg: number) =>
+      deg === 0 ? 'De face' : Math.abs(deg) === 180 ? 'Derrière' : `${Math.abs(deg)}° ${deg < 0 ? 'à gauche' : 'à droite'}`,
+    heights: ['Sous le menton', 'Hauteur des yeux', 'Au-dessus (35°)', 'Très haut (60°)'],
+    soft: 'Lumière douce',
+    reflector: 'Réflecteur',
+    presets: 'SCHÉMAS CLASSIQUES',
+    patterns: {
+      below: { title: 'Par en dessous', detail: 'Les ombres montent : effet inquiétant. À garder pour un film d’horreur.' },
+      flat: { title: 'De face', detail: 'Presque aucune ombre : visage lisible, mais plat.' },
+      butterfly: { title: 'Papillon', detail: 'Petite ombre sous le nez, pommettes marquées. Classique de la photo beauté.' },
+      loop: { title: 'Boucle', detail: 'L’ombre du nez descend sur le côté, sans toucher celle de la joue. Flatteur sur presque tout le monde.' },
+      threeQuarter: { title: 'Trois quarts', detail: 'Du relief, mais la source est basse. Montez-la : l’ombre du nez descend.' },
+      rembrandt: { title: 'Rembrandt', detail: 'Cherchez le petit triangle de lumière sur la joue sombre. L’angle exact change selon le visage, souvent entre 45 et 60°.' },
+      split: { title: 'Latérale', detail: 'Une moitié du visage éclairée, l’autre dans l’ombre. Dramatique.' },
+      rim: { title: 'Liseré', detail: 'La lumière vient de l’arrière et dessine le contour. À compléter avec un réflecteur ou une autre source.' },
+      back: { title: 'Contre-jour', detail: 'Le visage est dans l’ombre. Ajoutez le réflecteur, ou assumez la silhouette.' },
+    },
+    a11y: (pattern: string, angle: string, height: string) => `Buste éclairé. ${pattern}. Source : ${angle}, ${height}.`,
+  },
+
   thirds: {
     title: 'VISEUR · GLISSEZ L’ARBRE',
     showGrid: 'Afficher la grille',

@@ -89,6 +89,8 @@ export type Block =
   | { kind: 'compare'; title?: string; items: { scene: SceneId; label: string; caption: string }[] }
   | { kind: 'metering' }
   | { kind: 'thirds' }
+  /** Studio de lumière : source déplacée autour d'un buste 3D */
+  | { kind: 'lighting' }
   | { kind: 'settings'; title?: string; items: { label: string; value: string; note?: string }[] }
   | { kind: 'steps'; title: string; items: string[]; ordered?: boolean }
   | { kind: 'related'; sheets?: string[]; challenges?: string[] }

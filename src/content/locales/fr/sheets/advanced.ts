@@ -79,4 +79,43 @@ export const advanced: Sheet[] = [
       { kind: 'related', sheets: ['portrait', 'paysage'], challenges: ['heure-doree', 'contre-jour'] },
     ],
   },
+  {
+    id: 'lumiere-portrait',
+    tier: 'avance',
+    section: 'fondamentaux',
+    title: 'Sculpter un visage avec la lumière',
+    summary: 'Déplacez la source autour d’un buste en 3D et regardez les ombres.',
+    glyph: '◐',
+    minutes: 4,
+    blocks: [
+      {
+        kind: 'text',
+        body:
+          'Une lampe, une fenêtre ou le soleil : c’est la position de la lumière qui dessine un visage. Faites tourner la source autour du modèle et observez l’ombre du nez : c’est elle qui permet de reconnaître chaque schéma.',
+      },
+      { kind: 'lighting' },
+      {
+        kind: 'steps',
+        title: 'À essayer dans le studio',
+        ordered: true,
+        items: [
+          'Partez de face, puis tournez cran par cran : l’ombre du nez s’allonge et le visage prend du relief.',
+          'À 60°, passez de « hauteur des yeux » à « au-dessus » : le triangle de Rembrandt apparaît sur la joue.',
+          'Activez « Lumière douce » : le bord des ombres devient progressif.',
+          'Ajoutez le réflecteur : les ombres s’éclaircissent, sans changer de place.',
+        ],
+      },
+      {
+        kind: 'settings',
+        title: 'La même chose sans studio',
+        items: [
+          { label: 'Lumière douce', value: 'Fenêtre sans soleil direct', note: 'Plus la source est grande et proche, plus elle est douce' },
+          { label: 'Lumière dure', value: 'Soleil, ampoule nue', note: 'Ombres nettes et contrastées' },
+          { label: 'Réflecteur', value: 'Mur blanc, feuille, drap clair', note: 'À placer du côté de l’ombre' },
+        ],
+      },
+      { kind: 'tip', label: 'Sur mon téléphone', body: 'Placez la personne près d’une fenêtre, puis demandez-lui de tourner lentement la tête. C’est comme déplacer la lampe : arrêtez-la quand les ombres vous plaisent.' },
+      { kind: 'related', sheets: ['lumiere-naturelle', 'portrait', 'flash-appoint'], challenges: ['heure-doree', 'contre-jour'] },
+    ],
+  },
 ];

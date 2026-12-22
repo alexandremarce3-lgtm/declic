@@ -35,7 +35,7 @@ export const situations: Sheet[] = [
         ],
       },
       { kind: 'tip', label: 'Avoid', body: 'The midday sun full on the face: hard shadows and squinting eyes.' },
-      { kind: 'related', sheets: ['ouverture'], challenges: ['fond-flou'] },
+      { kind: 'related', sheets: ['ouverture', 'lumiere-portrait'], challenges: ['fond-flou'] },
     ],
   },
   {

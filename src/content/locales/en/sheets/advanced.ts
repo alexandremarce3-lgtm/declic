@@ -72,4 +72,43 @@ export const advanced: Sheet[] = [
       { kind: 'related', sheets: ['portrait', 'paysage'], challenges: ['heure-doree', 'contre-jour'] },
     ],
   },
+  {
+    id: 'lumiere-portrait',
+    tier: 'avance',
+    section: 'fondamentaux',
+    title: 'Shape a face with light',
+    summary: 'Move the light around a 3D bust and watch the shadows.',
+    glyph: '◐',
+    minutes: 4,
+    blocks: [
+      {
+        kind: 'text',
+        body:
+          'A lamp, a window or the sun: the position of the light is what shapes a face. Move the light around the model and watch the shadow of the nose: that is how you recognise each pattern.',
+      },
+      { kind: 'lighting' },
+      {
+        kind: 'steps',
+        title: 'Try this in the studio',
+        ordered: true,
+        items: [
+          'Start from the front, then turn one step at a time: the nose shadow grows and the face gains depth.',
+          'At 60°, go from “eye level” to “above”: the Rembrandt triangle appears on the cheek.',
+          'Turn on “Soft light”: the edges of the shadows become gradual.',
+          'Add the reflector: the shadows get lighter without moving.',
+        ],
+      },
+      {
+        kind: 'settings',
+        title: 'The same without a studio',
+        items: [
+          { label: 'Soft light', value: 'Window without direct sun', note: 'The larger and closer the light, the softer it is' },
+          { label: 'Hard light', value: 'Sun, bare bulb', note: 'Crisp, contrasty shadows' },
+          { label: 'Reflector', value: 'White wall, paper, light sheet', note: 'Place it on the shadow side' },
+        ],
+      },
+      { kind: 'tip', label: 'On my phone', body: 'Place the person near a window, then ask them to turn their head slowly. It is like moving the lamp: stop them when you like the shadows.' },
+      { kind: 'related', sheets: ['lumiere-naturelle', 'portrait', 'flash-appoint'], challenges: ['heure-doree', 'contre-jour'] },
+    ],
+  },
 ];
