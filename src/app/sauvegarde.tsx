@@ -3,10 +3,11 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, Switch, View } from 'react-native';
+import { Platform, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { useI18n } from '@/i18n';
+import { Alert } from '@/lib/alert';
 import { buildBackup, formatBytes, parseBackup } from '@/lib/backup';
 import { useJournal } from '@/storage/journal';
 import { useProgress } from '@/storage/progress';
@@ -16,6 +17,16 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 
 const LAST_KEY = '@declic/last-backup';
+
+/** Version web : le navigateur enregistre le fichier dans les téléchargements. */
+function downloadInBrowser(name: string, content: string) {
+  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /**
  * Sauvegarde : exporter la progression (et le carnet) dans un fichier JSON à garder où l'on veut,
@@ -44,11 +55,16 @@ export default function BackupScreen() {
     try {
       const backup = buildBackup(stored, await journal.exportEntries(withPhotos));
       const day = backup.exportedAt.slice(0, 10);
-      const file = new File(Paths.cache, `declic-sauvegarde-${day}.json`);
-      file.create({ overwrite: true });
-      await file.write(JSON.stringify(backup));
-      if (!(await Sharing.isAvailableAsync())) throw new Error('sharing');
-      await Sharing.shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json', dialogTitle: b.shareTitle });
+      const name = `declic-sauvegarde-${day}.json`;
+      if (Platform.OS === 'web') {
+        downloadInBrowser(name, JSON.stringify(backup));
+      } else {
+        const file = new File(Paths.cache, name);
+        file.create({ overwrite: true });
+        await file.write(JSON.stringify(backup));
+        if (!(await Sharing.isAvailableAsync())) throw new Error('sharing');
+        await Sharing.shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json', dialogTitle: b.shareTitle });
+      }
       await AsyncStorage.setItem(LAST_KEY, backup.exportedAt);
       setLast(backup.exportedAt);
     } catch {
@@ -63,7 +79,9 @@ export default function BackupScreen() {
     try {
       const picked = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
       if (picked.canceled || !picked.assets?.length) return;
-      const parsed = parseBackup(await new File(picked.assets[0].uri).text());
+      const asset = picked.assets[0];
+      const text = Platform.OS === 'web' ? await (await fetch(asset.uri)).text() : await new File(asset.uri).text();
+      const parsed = parseBackup(text);
       if (!parsed.ok) {
         Alert.alert(b.importTitle, b.errors[parsed.error]);
         return;

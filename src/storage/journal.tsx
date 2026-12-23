@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
+import { Platform } from 'react-native';
 import type { BackupPhoto } from '@/lib/backup';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
@@ -11,6 +12,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
  */
 const KEY = '@declic/journal/v1';
 const DIR = 'carnet';
+/** Version web (aperçu) : pas de dossier privé, donc pas de photos dans le carnet. */
+const NO_FILES = Platform.OS === 'web';
 
 export type JournalEntry = {
   id: string;
@@ -141,6 +144,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
   }, [commit]);
 
   const exportEntries = useCallback(async (withPhotos: boolean): Promise<BackupPhoto[]> => {
+    if (NO_FILES) return [...ref.current];
     const dir = folder();
     const out: BackupPhoto[] = [];
     for (const e of ref.current) {
@@ -159,6 +163,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
 
   const importEntries = useCallback(
     async (incoming: BackupPhoto[]) => {
+      if (NO_FILES) return 0;
       const dir = folder();
       const known = new Set(ref.current.map((e) => e.id));
       const added: JournalEntry[] = [];
@@ -187,6 +192,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
   );
 
   const photosSize = useCallback(() => {
+    if (NO_FILES) return 0;
     const dir = folder();
     return ref.current.reduce((n, e) => n + new File(dir, e.file).size, 0);
   }, []);
