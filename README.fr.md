@@ -8,6 +8,9 @@
 sans compte, sans publicité, sans pistage. Tout reste sur votre téléphone.
 
 - 📖 Des fiches en deux versions : **Simple** (mots du quotidien, exemples dessinés) et **Complète** (simulateurs).
+- 💡 **Studio de lumière 3D** : déplacez la source autour d'un visage et regardez les ombres changer. Quatre modèles
+  (deux femmes, deux hommes, teintes de peau et formes de visage variées), lumière dure ou douce, réflecteur,
+  schémas classiques (papillon, boucle, Rembrandt, latérale, liseré). *À partir de la version 0.3.1, bientôt dans les Releases.*
 - 🎯 Des défis à faire avec votre appareil ou votre téléphone, et un carnet photo pour suivre vos progrès.
 - 🆘 « SOS Photo ratée » : flou, trop sombre, trop clair, grain… la solution en un geste.
 - 🏅 Rangs C → S, XP, avatar à personnaliser, succès (dont des secrets).

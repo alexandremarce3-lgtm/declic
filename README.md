@@ -11,6 +11,9 @@ no account, no ads, no tracking. Everything stays on your phone.
 > Translations into other languages are welcome!
 
 - 📖 Lessons in two versions: **Simple** (everyday words, illustrated examples) and **Full** (interactive simulators).
+- 💡 **3D lighting studio**: move the light around a face and watch the shadows change. Four models
+  (two women, two men, varied skin tones and face shapes), hard or soft light, reflector,
+  classic patterns (butterfly, loop, Rembrandt, split, rim). *From version 0.3.1, coming soon to Releases.*
 - 🎯 Real-life photo challenges to do with your camera or phone, and a photo journal to track your progress.
 - 🆘 "Photo SOS": blurry, too dark, too bright, grainy… the fix in one tap.
 - 🏅 Ranks C → S, XP, a customisable avatar, achievements (including secret ones).
