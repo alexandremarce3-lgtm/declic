@@ -626,6 +626,13 @@ export const fr = {
 
   lighting: {
     title: 'STUDIO · DÉPLACEZ LA LUMIÈRE',
+    modelLabel: 'Choisir le modèle',
+    models: {
+      square: { label: 'Carré', a11y: 'Homme, visage carré, peau claire', tip: 'Peau claire : elle sature vite. Surveillez les hautes lumières sur le front et le nez.' },
+      oval: { label: 'Ovale', a11y: 'Femme, visage ovale, peau foncée', tip: 'Peau foncée : les reflets dessinent le volume autant que les ombres. Une source large et proche les rend plus doux.' },
+      round: { label: 'Rond', a11y: 'Femme, visage rond, peau mate', tip: 'Visage rond : une lumière de côté creuse les joues et l’affine.' },
+      long: { label: 'Allongé', a11y: 'Homme, visage allongé, peau brune, barbe', tip: 'La barbe absorbe la lumière : un réflecteur garde du détail dans le bas du visage.' },
+    },
     plan: 'Dessus',
     side: 'De côté',
     angleLabel: 'Position autour du visage',
@@ -651,7 +658,7 @@ export const fr = {
       rim: { title: 'Liseré', detail: 'La lumière vient de l’arrière et dessine le contour. À compléter avec un réflecteur ou une autre source.' },
       back: { title: 'Contre-jour', detail: 'Le visage est dans l’ombre. Ajoutez le réflecteur, ou assumez la silhouette.' },
     },
-    a11y: (pattern: string, angle: string, height: string) => `Buste éclairé. ${pattern}. Source : ${angle}, ${height}.`,
+    a11y: (model: string, pattern: string, angle: string, height: string) => `${model}. ${pattern}. Source : ${angle}, ${height}.`,
   },
 
   thirds: {

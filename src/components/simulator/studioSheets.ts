@@ -1,21 +1,181 @@
-/** Planches du studio de lumière : [hauteur][douce ? 1 : 0][réflecteur ? 1 : 0]. Voir `lib/studio.ts`. */
+/** Planches du studio de lumière : [modèle][hauteur][douce ? 1 : 0][réflecteur ? 1 : 0]. Voir `lib/studio.ts`. */
 import type { ImageSourcePropType } from 'react-native';
 
-export const STUDIO_SHEETS: ImageSourcePropType[][][] = [
+export const STUDIO_SHEETS: ImageSourcePropType[][][][] = [
   [
-    [require('../../../assets/studio/h0-dure-seule.webp'), require('../../../assets/studio/h0-dure-reflecteur.webp')],
-    [require('../../../assets/studio/h0-douce-seule.webp'), require('../../../assets/studio/h0-douce-reflecteur.webp')],
+    [
+      [
+        require('../../../assets/studio/m0-h0-dure-seule.webp'),
+        require('../../../assets/studio/m0-h0-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m0-h0-douce-seule.webp'),
+        require('../../../assets/studio/m0-h0-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m0-h1-dure-seule.webp'),
+        require('../../../assets/studio/m0-h1-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m0-h1-douce-seule.webp'),
+        require('../../../assets/studio/m0-h1-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m0-h2-dure-seule.webp'),
+        require('../../../assets/studio/m0-h2-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m0-h2-douce-seule.webp'),
+        require('../../../assets/studio/m0-h2-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m0-h3-dure-seule.webp'),
+        require('../../../assets/studio/m0-h3-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m0-h3-douce-seule.webp'),
+        require('../../../assets/studio/m0-h3-douce-reflecteur.webp'),
+      ],
+    ],
   ],
   [
-    [require('../../../assets/studio/h1-dure-seule.webp'), require('../../../assets/studio/h1-dure-reflecteur.webp')],
-    [require('../../../assets/studio/h1-douce-seule.webp'), require('../../../assets/studio/h1-douce-reflecteur.webp')],
+    [
+      [
+        require('../../../assets/studio/m1-h0-dure-seule.webp'),
+        require('../../../assets/studio/m1-h0-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m1-h0-douce-seule.webp'),
+        require('../../../assets/studio/m1-h0-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m1-h1-dure-seule.webp'),
+        require('../../../assets/studio/m1-h1-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m1-h1-douce-seule.webp'),
+        require('../../../assets/studio/m1-h1-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m1-h2-dure-seule.webp'),
+        require('../../../assets/studio/m1-h2-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m1-h2-douce-seule.webp'),
+        require('../../../assets/studio/m1-h2-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m1-h3-dure-seule.webp'),
+        require('../../../assets/studio/m1-h3-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m1-h3-douce-seule.webp'),
+        require('../../../assets/studio/m1-h3-douce-reflecteur.webp'),
+      ],
+    ],
   ],
   [
-    [require('../../../assets/studio/h2-dure-seule.webp'), require('../../../assets/studio/h2-dure-reflecteur.webp')],
-    [require('../../../assets/studio/h2-douce-seule.webp'), require('../../../assets/studio/h2-douce-reflecteur.webp')],
+    [
+      [
+        require('../../../assets/studio/m2-h0-dure-seule.webp'),
+        require('../../../assets/studio/m2-h0-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m2-h0-douce-seule.webp'),
+        require('../../../assets/studio/m2-h0-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m2-h1-dure-seule.webp'),
+        require('../../../assets/studio/m2-h1-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m2-h1-douce-seule.webp'),
+        require('../../../assets/studio/m2-h1-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m2-h2-dure-seule.webp'),
+        require('../../../assets/studio/m2-h2-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m2-h2-douce-seule.webp'),
+        require('../../../assets/studio/m2-h2-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m2-h3-dure-seule.webp'),
+        require('../../../assets/studio/m2-h3-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m2-h3-douce-seule.webp'),
+        require('../../../assets/studio/m2-h3-douce-reflecteur.webp'),
+      ],
+    ],
   ],
   [
-    [require('../../../assets/studio/h3-dure-seule.webp'), require('../../../assets/studio/h3-dure-reflecteur.webp')],
-    [require('../../../assets/studio/h3-douce-seule.webp'), require('../../../assets/studio/h3-douce-reflecteur.webp')],
+    [
+      [
+        require('../../../assets/studio/m3-h0-dure-seule.webp'),
+        require('../../../assets/studio/m3-h0-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m3-h0-douce-seule.webp'),
+        require('../../../assets/studio/m3-h0-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m3-h1-dure-seule.webp'),
+        require('../../../assets/studio/m3-h1-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m3-h1-douce-seule.webp'),
+        require('../../../assets/studio/m3-h1-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m3-h2-dure-seule.webp'),
+        require('../../../assets/studio/m3-h2-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m3-h2-douce-seule.webp'),
+        require('../../../assets/studio/m3-h2-douce-reflecteur.webp'),
+      ],
+    ],
+    [
+      [
+        require('../../../assets/studio/m3-h3-dure-seule.webp'),
+        require('../../../assets/studio/m3-h3-dure-reflecteur.webp'),
+      ],
+      [
+        require('../../../assets/studio/m3-h3-douce-seule.webp'),
+        require('../../../assets/studio/m3-h3-douce-reflecteur.webp'),
+      ],
+    ],
   ],
+];
+
+/** Vignettes des modèles, pour le sélecteur */
+export const STUDIO_THUMBS: ImageSourcePropType[] = [
+  require('../../../assets/studio/m0-vignette.webp'),
+  require('../../../assets/studio/m1-vignette.webp'),
+  require('../../../assets/studio/m2-vignette.webp'),
+  require('../../../assets/studio/m3-vignette.webp'),
 ];

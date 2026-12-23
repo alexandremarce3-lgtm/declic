@@ -70,7 +70,7 @@ src/
 │     ├─ ExposureSimulator.tsx  # Triangle d'exposition (focus, preset, light)
 │     ├─ SimulatedScene.tsx     # « photo » en View : flou, traînée, grain, luminosité
 │     ├─ MeteringDemo.tsx       # Cellule 18 % et correction +/−
-│     ├─ LightingStudio.tsx     # Source déplacée autour d'un buste 3D (vues précalculées, voir scripts/studio)
+│     ├─ LightingStudio.tsx     # Source déplacée autour de quatre bustes 3D (vues précalculées, voir scripts/studio)
 │     └─ StopSlider.tsx
 ├─ content/                 # Contenu pédagogique, séparé du code
 │  ├─ types.ts              # Sheet, Block, Challenge, Problem, Section, ContentPack

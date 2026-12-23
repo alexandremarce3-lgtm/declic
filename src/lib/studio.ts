@@ -1,9 +1,13 @@
 /**
  * Studio de lumière : position de la source autour du buste, et nom du schéma obtenu.
  * Les images sont calculées à l'avance par `scripts/studio/buste.c` : une planche par
- * hauteur × qualité × réflecteur, 13 vues par planche (0° = face, 180° = derrière, pas de 15°).
+ * modèle × hauteur × qualité × réflecteur, 13 vues par planche (0° = face, 180° = derrière, pas de 15°).
  * Seul le côté droit est calculé : le buste étant symétrique, le gauche est son miroir.
  */
+/** Modèles, dans l'ordre des planches (textes : `t.lighting.models`) */
+export const MODELS = ['square', 'oval', 'round', 'long'] as const;
+export type ModelId = (typeof MODELS)[number];
+
 export const STEP = 15;
 export const VIEWS = 13;
 export const SHEET_COLS = 5;

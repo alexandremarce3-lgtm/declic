@@ -77,7 +77,7 @@ export const advanced: Sheet[] = [
     tier: 'avance',
     section: 'fondamentaux',
     title: 'Shape a face with light',
-    summary: 'Move the light around a 3D bust and watch the shadows.',
+    summary: 'Four 3D faces: move the light and watch the shadows.',
     glyph: '◐',
     minutes: 4,
     blocks: [
@@ -105,6 +105,15 @@ export const advanced: Sheet[] = [
           { label: 'Soft light', value: 'Window without direct sun', note: 'The larger and closer the light, the softer it is' },
           { label: 'Hard light', value: 'Sun, bare bulb', note: 'Crisp, contrasty shadows' },
           { label: 'Reflector', value: 'White wall, paper, light sheet', note: 'Place it on the shadow side' },
+        ],
+      },
+      {
+        kind: 'settings',
+        title: 'Adapting to every skin tone',
+        items: [
+          { label: 'Light skin', value: 'Protect the highlights', note: 'Lower the exposure slightly if the forehead turns white' },
+          { label: 'Dark skin', value: 'Expose for the face', note: 'Meter on the skin, not the background. When editing, keep its true colour' },
+          { label: 'Two people', value: 'Give the darker skin a little more light', note: 'Place that person closer to the light' },
         ],
       },
       { kind: 'tip', label: 'On my phone', body: 'Place the person near a window, then ask them to turn their head slowly. It is like moving the lamp: stop them when you like the shadows.' },

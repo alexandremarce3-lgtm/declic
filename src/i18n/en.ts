@@ -614,7 +614,14 @@ export const en: UiStrings = {
 
   lighting: {
     title: 'STUDIO · MOVE THE LIGHT',
-    plan: 'From above',
+    modelLabel: 'Choose the model',
+    models: {
+      square: { label: 'Square', a11y: 'Man, square face, light skin', tip: 'Light skin clips quickly. Watch the highlights on the forehead and nose.' },
+      oval: { label: 'Oval', a11y: 'Woman, oval face, dark skin', tip: 'Dark skin: reflections shape the face as much as shadows do. A large, close light makes them softer.' },
+      round: { label: 'Round', a11y: 'Woman, round face, olive skin', tip: 'Round face: light from the side adds depth to the cheeks and slims it.' },
+      long: { label: 'Long', a11y: 'Man, long face, brown skin, beard', tip: 'A beard absorbs light: a reflector keeps detail in the lower face.' },
+    },
+    plan: 'Above',
     side: 'Side view',
     angleLabel: 'Position around the face',
     heightLabel: 'Height',
@@ -638,7 +645,7 @@ export const en: UiStrings = {
       rim: { title: 'Rim light', detail: 'Light comes from behind and draws the outline. Add a reflector or a second light.' },
       back: { title: 'Backlight', detail: 'The face is in shadow. Add the reflector, or embrace the silhouette.' },
     },
-    a11y: (pattern, angle, height) => `Lit bust. ${pattern}. Light: ${angle}, ${height}.`,
+    a11y: (model, pattern, angle, height) => `${model}. ${pattern}. Light: ${angle}, ${height}.`,
   },
 
   thirds: {

@@ -84,7 +84,7 @@ export const advanced: Sheet[] = [
     tier: 'avance',
     section: 'fondamentaux',
     title: 'Sculpter un visage avec la lumière',
-    summary: 'Déplacez la source autour d’un buste en 3D et regardez les ombres.',
+    summary: 'Quatre visages en 3D : déplacez la source et regardez les ombres.',
     glyph: '◐',
     minutes: 4,
     blocks: [
@@ -112,6 +112,15 @@ export const advanced: Sheet[] = [
           { label: 'Lumière douce', value: 'Fenêtre sans soleil direct', note: 'Plus la source est grande et proche, plus elle est douce' },
           { label: 'Lumière dure', value: 'Soleil, ampoule nue', note: 'Ombres nettes et contrastées' },
           { label: 'Réflecteur', value: 'Mur blanc, feuille, drap clair', note: 'À placer du côté de l’ombre' },
+        ],
+      },
+      {
+        kind: 'settings',
+        title: 'S’adapter à chaque peau',
+        items: [
+          { label: 'Peau claire', value: 'Protéger les hautes lumières', note: 'Baissez un peu l’exposition si le front blanchit' },
+          { label: 'Peau foncée', value: 'Exposer pour le visage', note: 'Mesurez sur la peau, pas sur le fond. À la retouche, gardez sa vraie couleur' },
+          { label: 'Deux personnes', value: 'Éclairer un peu plus la peau la plus foncée', note: 'Rapprochez cette personne de la source' },
         ],
       },
       { kind: 'tip', label: 'Sur mon téléphone', body: 'Placez la personne près d’une fenêtre, puis demandez-lui de tourner lentement la tête. C’est comme déplacer la lampe : arrêtez-la quand les ombres vous plaisent.' },

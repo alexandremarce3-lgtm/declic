@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Image, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Line, Path, Rect } from 'react-native-svg';
 import { useI18n } from '@/i18n';
 import {
   ANGLE_COUNT,
   HEIGHTS,
+  MODELS,
   PRESETS,
   SHEET_COLS,
   SHEET_ROWS,
@@ -17,12 +18,13 @@ import { useTheme } from '@/theme/useTheme';
 import { AppText } from '../AppText';
 import { Chip } from '../ui/Chip';
 import { StopSlider } from './StopSlider';
-import { STUDIO_SHEETS } from './studioSheets';
+import { STUDIO_SHEETS, STUDIO_THUMBS } from './studioSheets';
 
 /** Couleurs du studio : c'est une photo, elles ne suivent pas le thème de l'interface. */
-const STUDIO = { backdrop: '#292B2F', line: '#7C828B', subject: '#D9C6B4', lamp: '#E5B239', camera: '#ECEAE4', text: '#C9CCD1' };
+const STUDIO = { backdrop: '#292B2F', line: '#7C828B', subject: '#A9AEB6', lamp: '#E5B239', camera: '#ECEAE4', text: '#C9CCD1' };
 const SIDE = 84;
 const MAX_PHOTO = 300;
+const THUMB = 56;
 
 /** Vue du dessus : sujet au centre, appareil en bas, source sur le cercle. */
 function PlanView({ angle, reflector }: { angle: number; reflector: boolean }) {
@@ -74,6 +76,8 @@ export function LightingStudio() {
   const { t } = useI18n();
   const s = t.lighting;
   const [cardWidth, setCardWidth] = useState(0);
+  // Modèle de départ tiré au sort : aucun visage n'est « celui par défaut »
+  const [modelIdx, setModelIdx] = useState(() => Math.floor(Math.random() * MODELS.length));
   const [angleIdx, setAngleIdx] = useState(angleIndex(60));
   const [heightIdx, setHeightIdx] = useState(2);
   const [soft, setSoft] = useState(false);
@@ -81,6 +85,7 @@ export function LightingStudio() {
 
   const angle = angleAt(angleIdx);
   const height = HEIGHTS[heightIdx];
+  const model = s.models[MODELS[modelIdx]];
   const pattern = s.patterns[lightPattern(angle, height)];
 
   const width = Math.min(MAX_PHOTO, Math.floor(cardWidth) - SIDE);
@@ -88,7 +93,7 @@ export function LightingStudio() {
   const view = Math.abs(angle) / STEP;
 
   // La planche précédente reste dessous tant que la nouvelle n'est pas décodée : pas de clignotement
-  const wanted = `${heightIdx}-${Number(soft)}-${Number(reflector)}`;
+  const wanted = `${modelIdx}-${heightIdx}-${Number(soft)}-${Number(reflector)}`;
   const [loaded, setLoaded] = useState(wanted);
   const layers = loaded === wanted ? [wanted] : [loaded, wanted];
 
@@ -114,18 +119,18 @@ export function LightingStudio() {
         onLayout={(e) => setCardWidth(e.nativeEvent.layout.width)}
         accessible
         accessibilityRole="image"
-        accessibilityLabel={s.a11y(pattern.title, angleLabel, heightLabel)}
+        accessibilityLabel={s.a11y(model.a11y, pattern.title, angleLabel, heightLabel)}
         style={{ flexDirection: 'row', justifyContent: 'center', borderRadius: radius.lg, overflow: 'hidden', backgroundColor: STUDIO.backdrop }}
       >
         {width > 0 && (
           <>
             <View style={{ width, height: photoHeight, overflow: 'hidden', transform: [{ scaleX: angle < 0 ? -1 : 1 }] }}>
               {layers.map((key) => {
-                const [h, q, r] = key.split('-').map(Number);
+                const [m, h, q, r] = key.split('-').map(Number);
                 return (
                   <Image
                     key={key}
-                    source={STUDIO_SHEETS[h][q][r]}
+                    source={STUDIO_SHEETS[m][h][q][r]}
                     onLoad={() => setLoaded(key)}
                     fadeDuration={0}
                     resizeMode="stretch"
@@ -158,11 +163,37 @@ export function LightingStudio() {
         )}
       </View>
 
+      <View style={{ flexDirection: 'row', gap: spacing.sm, justifyContent: 'space-between' }} accessibilityRole="radiogroup" accessibilityLabel={s.modelLabel}>
+        {MODELS.map((id, i) => {
+          const on = i === modelIdx;
+          return (
+            <Pressable
+              key={id}
+              onPress={() => setModelIdx(i)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: on }}
+              accessibilityLabel={s.models[id].a11y}
+              style={({ pressed }) => ({ flex: 1, alignItems: 'center', gap: spacing.xs, opacity: pressed ? 0.7 : 1 })}
+            >
+              <Image
+                source={STUDIO_THUMBS[i]}
+                fadeDuration={0}
+                style={{ width: THUMB, height: THUMB, borderRadius: THUMB / 2, borderWidth: 3, borderColor: on ? colors.accent : colors.border }}
+              />
+              <AppText variant="caption" muted={!on} style={{ textAlign: 'center' }}>
+                {s.models[id].label}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+
       <View style={{ gap: spacing.xs }}>
         <AppText variant="heading" accessibilityLiveRegion="polite">
           {pattern.title}
         </AppText>
         <AppText muted>{pattern.detail}</AppText>
+        <AppText muted>{model.tip}</AppText>
       </View>
 
       <StopSlider
