@@ -1,0 +1,39 @@
+{
+ "name": "Déclic",
+ "short_name": "Déclic",
+ "description": "Apprendre la photographie, simplement.",
+ "lang": "fr",
+ "id": "/declic/appli/",
+ "start_url": "/declic/appli/",
+ "scope": "/declic/appli/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A0C10",
+ "theme_color": "#0A0C10",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
-import { Alert, Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { ListGroup, ListRow } from '@/components/ui/ListGroup';

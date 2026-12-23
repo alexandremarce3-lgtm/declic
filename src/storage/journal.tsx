@@ -1,19 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Directory, File, Paths } from 'expo-file-system';
-import * as ImagePicker from 'expo-image-picker';
-import { Platform } from 'react-native';
 import type { BackupPhoto } from '@/lib/backup';
+import { photoFiles, pickPhoto, type PickSource } from './photoFiles';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 /**
  * Carnet de bord : les photos des défis, copiées dans le dossier privé de l'app.
  * Rien n'est envoyé en ligne ; supprimer l'app supprime le carnet.
- * Index des entrées dans AsyncStorage, fichiers dans `<documents>/carnet/`.
+ * Index des entrées dans AsyncStorage, photos dans `photoFiles` (dossier privé, ou IndexedDB en version web).
  */
 const KEY = '@declic/journal/v1';
-const DIR = 'carnet';
-/** Version web (aperçu) : pas de dossier privé, donc pas de photos dans le carnet. */
-const NO_FILES = Platform.OS === 'web';
 
 export type JournalEntry = {
   id: string;
@@ -25,7 +20,7 @@ export type JournalEntry = {
   height?: number;
 };
 
-export type PickSource = 'camera' | 'library';
+export type { PickSource };
 export type PickResult = { ok: true; entry: JournalEntry } | { ok: false; reason: 'canceled' | 'denied' | 'error' };
 
 type JournalValue = {
@@ -46,12 +41,6 @@ type JournalValue = {
 
 const JournalContext = createContext<JournalValue | null>(null);
 
-const folder = () => {
-  const dir = new Directory(Paths.document, DIR);
-  dir.create({ idempotent: true, intermediates: true });
-  return dir;
-};
-
 export function JournalProvider({ children }: { children: ReactNode }) {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [ready, setReady] = useState(false);
@@ -64,12 +53,13 @@ export function JournalProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    AsyncStorage.getItem(KEY)
+    photoFiles
+      .init()
+      .then(() => AsyncStorage.getItem(KEY))
       .then((raw) => {
         if (!raw) return;
-        const dir = folder();
         // On écarte les entrées dont le fichier a disparu
-        const list = (JSON.parse(raw) as JournalEntry[]).filter((e) => new File(dir, e.file).exists);
+        const list = (JSON.parse(raw) as JournalEntry[]).filter((e) => photoFiles.exists(e.file));
         ref.current = list;
         setEntries(list);
       })
@@ -80,33 +70,21 @@ export function JournalProvider({ children }: { children: ReactNode }) {
   const addPhoto = useCallback(
     async (challengeId: string, source: PickSource): Promise<PickResult> => {
       try {
-        // La galerie passe par le sélecteur de photos du système : aucune autorisation à demander
-        // (et aucun accès à toute la photothèque). Seul l'appareil photo demande l'accord.
-        if (source === 'camera') {
-          const perm = await ImagePicker.requestCameraPermissionsAsync();
-          if (!perm.granted) return { ok: false, reason: 'denied' };
-        }
+        const picked = await pickPhoto(source);
+        if (picked === 'denied') return { ok: false, reason: 'denied' };
+        if (!picked) return { ok: false, reason: 'canceled' };
 
-        const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 0.8, exif: false };
-        const result =
-          source === 'camera'
-            ? await ImagePicker.launchCameraAsync(options)
-            : await ImagePicker.launchImageLibraryAsync(options);
-        if (result.canceled || !result.assets?.length) return { ok: false, reason: 'canceled' };
-
-        const asset = result.assets[0];
         const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-        const ext = (asset.uri.split('.').pop() ?? 'jpg').split('?')[0].toLowerCase();
-        const name = `${challengeId}-${id}.${ext.length <= 4 ? ext : 'jpg'}`;
-        await new File(asset.uri).copy(new File(folder(), name));
+        const name = `${challengeId}-${id}.${picked.ext}`;
+        await photoFiles.save(name, picked);
 
         const entry: JournalEntry = {
           id,
           challengeId,
           file: name,
           createdAt: new Date().toISOString(),
-          width: asset.width,
-          height: asset.height,
+          width: picked.width,
+          height: picked.height,
         };
         commit([entry, ...ref.current]);
         return { ok: true, entry };
@@ -122,8 +100,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
       const entry = ref.current.find((e) => e.id === id);
       if (entry) {
         try {
-          const f = new File(folder(), entry.file);
-          if (f.exists) f.delete();
+          photoFiles.remove(entry.file);
         } catch {
           /* fichier déjà absent */
         }
@@ -135,8 +112,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => {
     try {
-      const dir = new Directory(Paths.document, DIR);
-      if (dir.exists) dir.delete();
+      photoFiles.clear();
     } catch {
       /* rien à effacer */
     }
@@ -144,8 +120,6 @@ export function JournalProvider({ children }: { children: ReactNode }) {
   }, [commit]);
 
   const exportEntries = useCallback(async (withPhotos: boolean): Promise<BackupPhoto[]> => {
-    if (NO_FILES) return [...ref.current];
-    const dir = folder();
     const out: BackupPhoto[] = [];
     for (const e of ref.current) {
       if (!withPhotos) {
@@ -153,7 +127,7 @@ export function JournalProvider({ children }: { children: ReactNode }) {
         continue;
       }
       try {
-        out.push({ ...e, data: await new File(dir, e.file).base64() });
+        out.push({ ...e, data: await photoFiles.readBase64(e.file) });
       } catch {
         out.push(e); // photo illisible : on garde au moins l'entrée
       }
@@ -163,21 +137,15 @@ export function JournalProvider({ children }: { children: ReactNode }) {
 
   const importEntries = useCallback(
     async (incoming: BackupPhoto[]) => {
-      if (NO_FILES) return 0;
-      const dir = folder();
       const known = new Set(ref.current.map((e) => e.id));
       const added: JournalEntry[] = [];
       for (const { data, ...e } of incoming) {
         if (!e.id || !e.challengeId || known.has(e.id)) continue;
         // Un fichier de sauvegarde vient de l'extérieur : nom de fichier simple uniquement (pas de « ../ »)
         if (typeof e.file !== 'string' || !/^[\w-]+\.[a-z0-9]{2,4}$/i.test(e.file)) continue;
-        const target = new File(dir, e.file);
         try {
-          if (data && !target.exists) {
-            target.create({ overwrite: true });
-            await target.write(data, { encoding: 'base64' });
-          }
-          if (target.exists) added.push(e);
+          if (data && !photoFiles.exists(e.file)) await photoFiles.writeBase64(e.file, data);
+          if (photoFiles.exists(e.file)) added.push(e);
         } catch {
           /* photo non restaurable : ignorée */
         }
@@ -191,18 +159,14 @@ export function JournalProvider({ children }: { children: ReactNode }) {
     [commit],
   );
 
-  const photosSize = useCallback(() => {
-    if (NO_FILES) return 0;
-    const dir = folder();
-    return ref.current.reduce((n, e) => n + new File(dir, e.file).size, 0);
-  }, []);
+  const photosSize = useCallback(() => ref.current.reduce((n, e) => n + photoFiles.size(e.file), 0), []);
 
   const value = useMemo<JournalValue>(
     () => ({
       ready,
       entries,
       entriesFor: (cid) => entries.filter((e) => e.challengeId === cid),
-      uriOf: (e) => new File(Paths.document, DIR, e.file).uri,
+      uriOf: (e) => photoFiles.uri(e.file),
       addPhoto,
       remove,
       clear,

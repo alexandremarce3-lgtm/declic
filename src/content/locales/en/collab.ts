@@ -207,6 +207,10 @@ export const enCollab: CollabContent = {
           body: 'Only to make the app work: show your content, compute your XP and ranks, pre-fill your agreements. Nothing else.',
         },
         {
+          title: 'Web version',
+          body: 'In the web version, your data stays in your browser’s storage, on your device. Clearing the browser data also erases it. GitHub, which hosts the pages, receives your IP address when the page loads, like any host; it does not receive your photos, agreements or progress.',
+        },
+        {
           title: 'Phone permissions',
           body: 'The camera is only requested when you take a photo for the journal. For the gallery, Déclic uses the phone’s photo picker: the app only receives the photos you choose, never access to your whole library. The microphone is never used.',
         },

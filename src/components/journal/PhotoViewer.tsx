@@ -1,4 +1,5 @@
-import { Alert, Image, Modal, Pressable, View } from 'react-native';
+import { Image, Modal, Pressable, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { useJournal, type JournalEntry } from '@/storage/journal';

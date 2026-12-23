@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Alert, Linking, View } from 'react-native';
+import { Linking, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { EDITOR, EDITOR_INCOMPLETE } from '@/config/editor';
 import { useWipeAll } from '@/hooks/useWipeAll';
 import { useI18n } from '@/i18n';

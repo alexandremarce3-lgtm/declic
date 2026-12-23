@@ -10,14 +10,23 @@ sans compte, sans publicité, sans pistage. Tout reste sur votre téléphone.
 - 📖 Des fiches en deux versions : **Simple** (mots du quotidien, exemples dessinés) et **Complète** (simulateurs).
 - 💡 **Studio de lumière 3D** : déplacez la source autour d'un visage et regardez les ombres changer. Quatre modèles
   (deux femmes, deux hommes, teintes de peau et formes de visage variées), lumière dure ou douce, réflecteur,
-  schémas classiques (papillon, boucle, Rembrandt, latérale, liseré). *À partir de la version 0.3.1, bientôt dans les Releases.*
+  schémas classiques (papillon, boucle, Rembrandt, latérale, liseré). *Dans la version web ; dans l'APK à partir de la 0.3.1.*
 - 🎯 Des défis à faire avec votre appareil ou votre téléphone, et un carnet photo pour suivre vos progrès.
 - 🆘 « SOS Photo ratée » : flou, trop sombre, trop clair, grain… la solution en un geste.
 - 🏅 Rangs C → S, XP, avatar à personnaliser, succès (dont des secrets).
 - 🤝 Pour photographes et modèles (18 ans et plus) : les règles du TFP, une charte et le **Contrat-Minute**,
   un accord écrit signé à deux et exporté en PDF.
 
-## Installer (Android)
+## Installer (Android et iPhone)
+
+Ouvrez **[Déclic, version web](https://alexandremarce3-lgtm.github.io/declic/appli/)** sur votre téléphone, puis :
+
+- **Android :** touchez « Installer », en bas de l'écran.
+- **iPhone (Safari) :** touchez Partager, puis « Sur l'écran d'accueil ».
+
+Elle fonctionne ensuite sans réseau. [Guide en vidéo et questionnaire](https://alexandremarce3-lgtm.github.io/declic/essai/).
+
+## Installer l'APK (Android)
 
 1. Ouvrez la page **[Releases](../../releases/latest)** depuis votre téléphone Android.
 2. Téléchargez le fichier `.apk` de la dernière version.
@@ -27,8 +36,6 @@ sans compte, sans publicité, sans pistage. Tout reste sur votre téléphone.
 **Mises à jour :** installez la nouvelle version par-dessus l'ancienne, votre progression est conservée.
 Pour être prévenu automatiquement, utilisez l'app libre [Obtainium](https://github.com/ImranR98/Obtainium)
 avec l'adresse de ce dépôt.
-
-**iPhone :** pas encore disponible (une version web installable est envisagée).
 
 **Langues :** français et anglais, selon la langue du téléphone.
 
@@ -53,6 +60,7 @@ Expo SDK 58 · React Native 0.88 · TypeScript · Expo Router
 npm install
 npm start          # puis scanner le QR code avec Expo Go
 npm run typecheck
+npm run build:web  # version web installable, dans appli/ (Python 3 et Pillow)
 ```
 
 ## Architecture

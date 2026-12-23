@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Déclic</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/declic/appli/favicon.ico"/><link rel="manifest" href="/declic/appli/manifest.webmanifest"><link rel="apple-touch-icon" href="/declic/appli/apple-touch-icon.png"><meta name="theme-color" content="#0A0C10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Déclic">
+</head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/declic/appli/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/declic/appli/_expo/static/js/web/__common-8f0ba8746513e2bc3e711dffc2d19a9a.js" defer></script><script src="/declic/appli/_expo/static/js/web/entry-64961c7530bdb62751df4a4f2ce248f1.js" defer></script>
+<style>
+body{display:flex;flex-direction:column}#root{flex:1 1 0;min-height:0}
+#inst{flex:none;display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#E5B239;color:#0A0C10;font:500 15px/1.35 Inter_500Medium,system-ui,sans-serif}
+#inst[hidden]{display:none}#inst p{margin:0;flex:1}#inst b{display:block;font-size:16px}
+#inst button{font:600 16px system-ui,sans-serif;border:0;cursor:pointer;min-height:48px;border-radius:24px}
+#inst .go{background:#0A0C10;color:#fff;padding:0 20px}#inst .x{background:none;color:#0A0C10;width:44px;font-size:24px;padding:0}
+#inst svg{width:20px;height:20px;vertical-align:-4px}@media print{#inst{display:none!important}}
+</style>
+<div id="inst" role="region" aria-label="Installation" hidden><p></p><button class="go" type="button" hidden></button><button class="x" type="button">×</button></div>
+<script>
+// Hors-ligne, mise à jour et aide à l'installation (ajouté par scripts/pwa.py)
+(() => {
+  const sw = navigator.serviceWorker;
+  if (sw) {
+    const known = Boolean(sw.controller);
+    let done = false;
+    // Nouvelle version prête : on recharge une fois pour ne pas mélanger ancien et nouveau code
+    sw.addEventListener('controllerchange', () => { if (known && !done) { done = true; location.reload(); } });
+    addEventListener('load', () => sw.register('/declic/appli/sw.js'));
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  const fr = /^fr/i.test(navigator.language), ua = navigator.userAgent;
+  const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  const T = fr ? {
+    can: ['Gardez Déclic sur votre téléphone', 'Une icône, comme une vraie application.'], go: 'Installer', x: 'Fermer',
+    ios: ['Pour installer Déclic', 'Touchez Partager ' + share + ', puis « Sur l’écran d’accueil ».'],
+    menu: ['Pour installer Déclic', 'Touchez le menu du navigateur, puis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+    app: ['Ouvrez cette page dans votre navigateur', 'Touchez les trois points, puis « Ouvrir dans le navigateur ».'],
+    ok: ['C’est installé', 'Ouvrez maintenant Déclic avec sa nouvelle icône.'],
+  } : {
+    can: ['Keep Déclic on your phone', 'An icon, just like any app.'], go: 'Install', x: 'Close',
+    ios: ['To install Déclic', 'Tap Share ' + share + ', then “Add to Home Screen”.'],
+    menu: ['To install Déclic', 'Open the browser menu, then “Install” or “Add to Home screen”.'],
+    app: ['Open this page in your browser', 'Tap the three dots, then “Open in browser”.'],
+    ok: ['Installed', 'Now open Déclic from its new icon.'],
+  };
+  const bar = document.getElementById('inst'), text = bar.querySelector('p'), go = bar.querySelector('.go'), x = bar.querySelector('.x');
+  let ask = null, closed = false;
+  const show = (k) => {
+    if (closed) return;
+    text.innerHTML = '<b>' + T[k][0] + '</b>' + T[k][1];
+    go.hidden = k !== 'can';
+    bar.dataset.k = k;
+    bar.hidden = false;
+  };
+  go.textContent = T.go;
+  x.setAttribute('aria-label', T.x);
+  x.onclick = () => { closed = true; bar.hidden = true; };
+  go.onclick = async () => {
+    if (!ask) return;
+    ask.prompt();
+    const { outcome } = await ask.userChoice;
+    ask = null;
+    if (outcome !== 'accepted') show('menu');
+  };
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; show('can'); });
+  addEventListener('appinstalled', () => { ask = null; show('ok'); });
+  if (/Instagram|FBAN|FBAV|Messenger/i.test(ua)) show('app');
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) show('ios');
+  else if (/Android/.test(ua)) setTimeout(() => { if (!ask && bar.hidden) show('menu'); }, 5000);
+})();
+</script>
+</body>
+</html>

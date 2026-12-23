@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Image, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useI18n } from '@/i18n';
 import { useJournal, type JournalEntry, type PickSource } from '@/storage/journal';
 import { useProgress } from '@/storage/progress';
@@ -29,12 +30,18 @@ export function ChallengePhotos({ challengeId }: { challengeId: string }) {
     else if (res.reason === 'error') Alert.alert(t.journal.chooseTitle, t.journal.error);
   };
 
-  const choose = () =>
+  // Dans un navigateur, le sélecteur du téléphone propose déjà l'appareil photo et la galerie
+  const choose = () => {
+    if (Platform.OS === 'web') {
+      pick('library');
+      return;
+    }
     Alert.alert(t.journal.chooseTitle, t.journal.validates, [
       { text: t.journal.camera, onPress: () => pick('camera') },
       { text: t.journal.library, onPress: () => pick('library') },
       { text: t.journal.cancel, style: 'cancel' },
     ]);
+  };
 
   return (
     <View style={{ gap: spacing.sm }}>

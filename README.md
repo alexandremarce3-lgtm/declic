@@ -13,14 +13,23 @@ no account, no ads, no tracking. Everything stays on your phone.
 - 📖 Lessons in two versions: **Simple** (everyday words, illustrated examples) and **Full** (interactive simulators).
 - 💡 **3D lighting studio**: move the light around a face and watch the shadows change. Four models
   (two women, two men, varied skin tones and face shapes), hard or soft light, reflector,
-  classic patterns (butterfly, loop, Rembrandt, split, rim). *From version 0.3.1, coming soon to Releases.*
+  classic patterns (butterfly, loop, Rembrandt, split, rim). *In the web version; in the APK from 0.3.1.*
 - 🎯 Real-life photo challenges to do with your camera or phone, and a photo journal to track your progress.
 - 🆘 "Photo SOS": blurry, too dark, too bright, grainy… the fix in one tap.
 - 🏅 Ranks C → S, XP, a customisable avatar, achievements (including secret ones).
 - 🤝 For photographers and models (18+): TFP ground rules, a charter and the **Quick Agreement**,
   a written agreement signed by both people and exported as a PDF.
 
-## Install (Android)
+## Install (Android and iPhone)
+
+Open **[Déclic, web version](https://alexandremarce3-lgtm.github.io/declic/appli/)** on your phone, then:
+
+- **Android:** tap "Install" at the bottom of the screen.
+- **iPhone (Safari):** tap Share, then "Add to Home Screen".
+
+It then works offline.
+
+## Install the APK (Android)
 
 1. On your Android phone, open the **[Releases](../../releases/latest)** page.
 2. Download the `.apk` file of the latest version.
@@ -30,8 +39,6 @@ no account, no ads, no tracking. Everything stays on your phone.
 **Updates:** install the new version over the old one; your progress is kept.
 To be notified automatically, use the free app [Obtainium](https://github.com/ImranR98/Obtainium)
 with this repository's address.
-
-**iPhone:** not available yet (an installable web version is being considered).
 
 ## Privacy
 

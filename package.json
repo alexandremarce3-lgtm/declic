@@ -9,6 +9,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "python3 scripts/pwa.py",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
     "lint": "eslint src"

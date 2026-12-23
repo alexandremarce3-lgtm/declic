@@ -13,7 +13,7 @@ export const EDITOR = {
   publicationDirector: 'alexandremarce3',
   hosting: 'GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (code source et fichiers d’installation)',
   distribution: 'Fichiers d’installation publiés sur GitHub ; compilation par Expo Application Services (EAS)',
-  lastUpdate: '14 novembre 2026',
+  lastUpdate: '24 décembre 2026',
 } as const;
 
 /** Les mêmes informations, en anglais (la version française fait foi) */
@@ -23,7 +23,7 @@ export const EDITOR_EN = {
   address: 'Not published: non-professional publisher, identity provided to the host (French LCEN law, art. 6, III-2)',
   hosting: 'GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (source code and installation files)',
   distribution: 'Installation files published on GitHub; built with Expo Application Services (EAS)',
-  lastUpdate: '14 November 2026',
+  lastUpdate: '24 December 2026',
 } as const;
 
 /** true tant qu'un champ contient des crochets à remplir */

@@ -210,6 +210,10 @@ export const frCollab: CollabContent = {
           body: 'Seulement au fonctionnement de l’application : afficher vos contenus, calculer votre XP et vos rangs, préremplir vos accords. Aucune autre utilisation.',
         },
         {
+          title: 'Version web',
+          body: 'Dans la version web, vos données restent dans l’espace de stockage de votre navigateur, sur votre appareil. Effacer les données du navigateur les efface aussi. GitHub, qui héberge les pages, reçoit comme tout hébergeur votre adresse IP quand la page se charge ; il ne reçoit ni vos photos, ni vos accords, ni votre progression.',
+        },
+        {
           title: 'Autorisations du téléphone',
           body: 'L’appareil photo n’est demandé qu’au moment où vous prenez une photo pour le carnet. Pour la galerie, Déclic utilise le sélecteur de photos du téléphone : l’app ne reçoit que les photos que vous choisissez, jamais l’accès à toute votre photothèque. Le micro n’est jamais utilisé.',
         },

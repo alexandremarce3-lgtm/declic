@@ -1,9 +1,8 @@
 import * as Haptics from 'expo-haptics';
-import * as Print from 'expo-print';
 import { router, useLocalSearchParams } from 'expo-router';
-import * as Sharing from 'expo-sharing';
 import { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { AdultGate } from '@/components/collab/AdultGate';
@@ -15,6 +14,7 @@ import { isSensitive, type Signature } from '@/content/collabModel';
 import { useCollab } from '@/hooks/useCollab';
 import { useI18n } from '@/i18n';
 import { agreementHtml } from '@/lib/agreementPdf';
+import { sharePdf as openPdf } from '@/lib/sharePdf';
 import { isSigned, useAgreements } from '@/storage/agreements';
 import { useProgress } from '@/storage/progress';
 import { useTheme } from '@/theme/useTheme';
@@ -60,8 +60,7 @@ export default function SignScreen() {
   const sharePdf = async () => {
     setBusy(true);
     try {
-      const { uri } = await Print.printToFileAsync({ html: agreementHtml(agreement, t.journal.date, L) });
-      await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: c.sharePdf });
+      await openPdf(agreementHtml(agreement, t.journal.date, L), c.agreementTitle);
     } catch {
       Alert.alert(c.sharePdf, c.pdfError);
     } finally {

@@ -1,6 +1,6 @@
 # Privacy policy — Déclic
 
-*Last updated: 14 November 2026. Translation of the [French version](confidentialite.md), which prevails.*
+*Last updated: 24 December 2026. Translation of the [French version](confidentialite.md), which prevails.*
 
 ## In short
 
@@ -30,6 +30,10 @@ yourself lets you recover your data.
 
 Only to make the app work: show your content, compute your XP and ranks, pre-fill your agreements.
 Nothing else.
+
+## Web version
+
+In the web version, your data stays in your browser’s storage, on your device. Clearing the browser data also erases it. GitHub, which hosts the pages, receives your IP address when the page loads, like any host; it does not receive your photos, agreements or progress.
 
 ## Phone permissions
 

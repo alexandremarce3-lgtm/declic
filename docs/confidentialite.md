@@ -1,6 +1,6 @@
 # Politique de confidentialité — Déclic
 
-*Dernière mise à jour : 14 novembre 2026. Même texte que dans l'application (Profil > Mes données).*
+*Dernière mise à jour : 24 décembre 2026. Même texte que dans l'application (Profil > Mes données).*
 
 ## En résumé
 
@@ -32,6 +32,10 @@ désactivée pour Déclic : seule la sauvegarde que vous exportez vous-même per
 
 Seulement au fonctionnement de l'application : afficher vos contenus, calculer votre XP et vos rangs,
 préremplir vos accords. Aucune autre utilisation.
+
+## Version web
+
+Dans la version web, vos données restent dans l'espace de stockage de votre navigateur, sur votre appareil. Effacer les données du navigateur les efface aussi. GitHub, qui héberge les pages, reçoit comme tout hébergeur votre adresse IP quand la page se charge ; il ne reçoit ni vos photos, ni vos accords, ni votre progression.
 
 ## Autorisations du téléphone
 
