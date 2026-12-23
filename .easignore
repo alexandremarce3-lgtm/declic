@@ -24,3 +24,7 @@ yarn-error.*
 /ios
 /android
 .claude/
+
+# Site et version web : inutiles dans l APK
+/appli
+/essai
