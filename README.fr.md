@@ -10,7 +10,7 @@ sans compte, sans publicité, sans pistage. Tout reste sur votre téléphone.
 - 📖 Des fiches en deux versions : **Simple** (mots du quotidien, exemples dessinés) et **Complète** (simulateurs).
 - 💡 **Studio de lumière 3D** : déplacez la source autour d'un visage et regardez les ombres changer. Quatre modèles
   (deux femmes, deux hommes, teintes de peau et formes de visage variées), lumière dure ou douce, réflecteur,
-  schémas classiques (papillon, boucle, Rembrandt, latérale, liseré). *À partir de la version 0.3.1, bientôt dans les Releases.*
+  schémas classiques (papillon, boucle, Rembrandt, latérale, liseré).
 - 🎯 Des défis à faire avec votre appareil ou votre téléphone, et un carnet photo pour suivre vos progrès.
 - 🆘 « SOS Photo ratée » : flou, trop sombre, trop clair, grain… la solution en un geste.
 - 🏅 Rangs C → S, XP, avatar à personnaliser, succès (dont des secrets).
@@ -23,6 +23,10 @@ sans compte, sans publicité, sans pistage. Tout reste sur votre téléphone.
 2. Téléchargez le fichier `.apk` de la dernière version.
 3. Ouvrez-le. Android demande d'autoriser l'installation depuis cette source : acceptez.
 4. Si Play Protect affiche un avertissement, touchez « Installer quand même » (normal hors Play Store).
+5. Samsung bloque l’installation ? Paramètres > Sécurité et confidentialité > **Bloqueur automatique** : coupez-le,
+   installez, puis rallumez-le.
+
+**Guide en vidéo et questionnaire :** [alexandremarce3-lgtm.github.io/declic/essai](https://alexandremarce3-lgtm.github.io/declic/essai/)
 
 **Mises à jour :** installez la nouvelle version par-dessus l'ancienne, votre progression est conservée.
 Pour être prévenu automatiquement, utilisez l'app libre [Obtainium](https://github.com/ImranR98/Obtainium)
