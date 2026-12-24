@@ -30,6 +30,9 @@ export function buildBackup(progress: Stored, journal: BackupPhoto[]): Backup {
   return { app: 'declic', format: BACKUP_FORMAT, exportedAt: new Date().toISOString(), progress, journal };
 }
 
+/** Vrai pour un objet JSON simple (ni null, ni tableau) */
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
 /** Lit et vérifie un fichier de sauvegarde. */
 export function parseBackup(text: string): { ok: true; backup: Backup } | { ok: false; error: BackupError } {
   let raw: unknown;
@@ -39,7 +42,7 @@ export function parseBackup(text: string): { ok: true; backup: Backup } | { ok: 
     return { ok: false, error: 'notJson' };
   }
   const b = raw as Partial<Backup>;
-  if (!b || b.app !== 'declic' || typeof b.progress !== 'object' || !b.progress) return { ok: false, error: 'notDeclic' };
+  if (!b || b.app !== 'declic' || !isRecord(b.progress)) return { ok: false, error: 'notDeclic' };
   if (typeof b.format !== 'number' || b.format > BACKUP_FORMAT) return { ok: false, error: 'tooNew' };
   return { ok: true, backup: { ...(b as Backup), journal: Array.isArray(b.journal) ? b.journal : [] } };
 }
@@ -47,21 +50,30 @@ export function parseBackup(text: string): { ok: true; backup: Backup } | { ok: 
 type DoneMap = Record<string, string>;
 
 /** Union de deux maps « id → date » en gardant la date la plus ancienne */
-const union = (a: DoneMap = {}, b: DoneMap = {}): DoneMap => {
+const union = (a: DoneMap = {}, b: unknown = {}): DoneMap => {
   const out = { ...a };
-  for (const [k, v] of Object.entries(b)) if (!out[k] || (typeof v === 'string' && v < out[k])) out[k] = v;
+  // Fichier abîmé ou modifié à la main : on ignore ce qui n'est pas « id → date »
+  if (isRecord(b)) for (const [k, v] of Object.entries(b)) if (typeof v === 'string' && (!out[k] || v < out[k])) out[k] = v;
   return out;
 };
+
+/** Le profil du téléphone passe avant celui du fichier, et une déclaration de minorité n'est jamais levée par un import. */
+function mergeProfile(current: Stored['profile'], incoming: unknown): Stored['profile'] {
+  if (current.role || !isRecord(incoming)) return current;
+  const merged = { ...current, ...(incoming as Partial<Stored['profile']>) };
+  if (typeof merged.adult !== 'boolean') merged.adult = null;
+  return current.adult === false ? { ...merged, adult: false, adultDeclaredAt: current.adultDeclaredAt } : merged;
+}
 
 const isDefaultLook = (l: Stored['look']) => JSON.stringify(normalizeLook(l)) === JSON.stringify(DEFAULT_LOOK);
 
 /** Fusionne une progression importée dans celle du téléphone. */
 export function mergeProgress(current: Stored, incoming: Partial<Stored>): Stored {
   const counters = { ...current.counters };
-  for (const [k, v] of Object.entries(incoming.counters ?? {})) counters[k] = Math.max(counters[k] ?? 0, Number(v) || 0);
+  for (const [k, v] of Object.entries(isRecord(incoming.counters) ? incoming.counters : {})) counters[k] = Math.max(counters[k] ?? 0, Number(v) || 0);
 
   const quizPassed = { ...current.quizPassed };
-  for (const [tier, v] of Object.entries(incoming.quizPassed ?? {})) {
+  for (const [tier, v] of Object.entries(isRecord(incoming.quizPassed) ? incoming.quizPassed : {})) {
     const key = tier as keyof Stored['quizPassed'];
     if (v && !quizPassed[key]) quizPassed[key] = v;
   }
@@ -81,9 +93,9 @@ export function mergeProgress(current: Stored, incoming: Partial<Stored>): Store
     look: isDefaultLook(current.look) && incoming.look ? normalizeLook(incoming.look) : current.look,
     readingMode: current.readingMode,
     quests: union(current.quests, incoming.quests),
-    profile: current.profile.role ? current.profile : { ...current.profile, ...incoming.profile },
-    moodboard: current.moodboard.styles.length || !incoming.moodboard ? current.moodboard : incoming.moodboard,
-    identity: !hasIdentity && incoming.identity ? { ...id, ...incoming.identity } : id,
+    profile: mergeProfile(current.profile, incoming.profile),
+    moodboard: current.moodboard.styles.length || !isRecord(incoming.moodboard) ? current.moodboard : { ...current.moodboard, ...incoming.moodboard },
+    identity: !hasIdentity && isRecord(incoming.identity) ? { ...id, ...incoming.identity } : id,
   };
 }
 

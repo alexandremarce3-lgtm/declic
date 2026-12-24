@@ -340,7 +340,7 @@ export const fr = {
     intro:
       'Tout est enregistré sur ce téléphone uniquement. Exportez régulièrement un fichier de sauvegarde pour ne rien perdre en changeant de téléphone ou en réinstallant l’app.',
     exportTitle: 'Exporter',
-    exportBody: 'Crée un fichier avec votre XP, vos fiches, défis, succès, avatar et identité. Envoyez-le où vous voulez : Drive, e-mail, fichiers du téléphone…',
+    exportBody: 'Crée un fichier avec votre XP, vos fiches, défis, succès, avatar et identité. Envoyez-le où vous voulez : Drive, e-mail, fichiers du téléphone… Les accords signés n’y sont pas : exportez-les en PDF.',
     withPhotos: (n: number) => `Inclure les photos du carnet (${n})`,
     photosWeight: (size: string) => `Environ ${size} en plus`,
     noPhotos: 'Aucune photo dans le carnet',

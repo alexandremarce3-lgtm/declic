@@ -58,6 +58,7 @@ Expo SDK 58 · React Native 0.88 · TypeScript · Expo Router
 npm install
 npm start          # then scan the QR code with Expo Go
 npm run typecheck
+npm test
 ```
 
 Build an installable APK with EAS:

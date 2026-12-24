@@ -332,7 +332,7 @@ export const en: UiStrings = {
     linkLead: 'Keep your progress safe.',
     intro: 'Everything is stored on this phone only. Export a backup file regularly so you lose nothing when changing phones or reinstalling the app.',
     exportTitle: 'Export',
-    exportBody: 'Creates a file with your XP, lessons, challenges, achievements, avatar and identity. Send it wherever you like: Drive, email, your phone’s files…',
+    exportBody: 'Creates a file with your XP, lessons, challenges, achievements, avatar and identity. Send it wherever you like: Drive, email, your phone’s files… Signed agreements are not included: export them as PDF.',
     withPhotos: (n) => `Include journal photos (${n})`,
     photosWeight: (size) => `About ${size} more`,
     noPhotos: 'No photos in the journal',

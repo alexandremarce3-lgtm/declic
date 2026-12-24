@@ -60,6 +60,7 @@ Expo SDK 58 · React Native 0.88 · TypeScript · Expo Router
 npm install
 npm start          # puis scanner le QR code avec Expo Go
 npm run typecheck
+npm test
 npm run build:web  # version web installable, dans appli/ (Python 3 et Pillow)
 ```
 

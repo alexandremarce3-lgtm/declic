@@ -1,6 +1,6 @@
 {
   "name": "declic",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "main": "expo-router/entry",
   "license": "MIT",
   "private": true,
@@ -12,7 +12,8 @@
     "build:web": "python3 scripts/pwa.py",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test": "node --test tests/declic.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
