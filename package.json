@@ -9,11 +9,11 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "build:web": "python3 scripts/pwa.py",
+    "build:web": "node scripts/pwa.mjs",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
     "lint": "eslint src",
-    "test": "node --test tests/declic.test.mjs"
+    "test": "node --test tests/declic.test.mjs tests/site.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

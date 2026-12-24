@@ -61,7 +61,7 @@ npm install
 npm start          # puis scanner le QR code avec Expo Go
 npm run typecheck
 npm test
-npm run build:web  # version web installable, dans appli/ (Python 3 et Pillow)
+npm run build:web  # version web installable, dans appli/
 ```
 
 ## Architecture
