@@ -31,14 +31,12 @@ It then works offline.
 
 ## Install the APK (Android)
 
-1. On your Android phone, open the **[Releases](../../releases/latest)** page.
-2. Download the `.apk` file of the latest version.
+1. On your Android phone, open the **[Déclic website](https://alexandremarce3-lgtm.github.io/declic/#installer)**.
+2. Tap “Download the APK” (version 0.3.1). The web version is more recent.
 3. Open it. Android asks you to allow installs from this source: accept.
 4. If Play Protect shows a warning, tap "Install anyway" (normal outside the Play Store).
 
 **Updates:** install the new version over the old one; your progress is kept.
-To be notified automatically, use the free app [Obtainium](https://github.com/ImranR98/Obtainium)
-with this repository's address.
 
 ## Privacy
 

@@ -28,14 +28,12 @@ Elle fonctionne ensuite sans réseau. [Guide en vidéo et questionnaire](https:/
 
 ## Installer l'APK (Android)
 
-1. Ouvrez la page **[Releases](../../releases/latest)** depuis votre téléphone Android.
-2. Téléchargez le fichier `.apk` de la dernière version.
+1. Ouvrez **[le site de Déclic](https://alexandremarce3-lgtm.github.io/declic/#installer)** depuis votre téléphone Android.
+2. Touchez « Télécharger l'APK » (version 0.3.1). La version web est plus récente.
 3. Ouvrez-le. Android demande d'autoriser l'installation depuis cette source : acceptez.
 4. Si Play Protect affiche un avertissement, touchez « Installer quand même » (normal hors Play Store).
 
 **Mises à jour :** installez la nouvelle version par-dessus l'ancienne, votre progression est conservée.
-Pour être prévenu automatiquement, utilisez l'app libre [Obtainium](https://github.com/ImranR98/Obtainium)
-avec l'adresse de ce dépôt.
 
 **Langues :** français et anglais, selon la langue du téléphone.
 
